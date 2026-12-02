@@ -1,5 +1,8 @@
 import copy
 import json
+import shutil
+import subprocess
+import sys
 from pathlib import Path
 import tempfile
 import unittest
@@ -62,6 +65,79 @@ class RunnerTests(unittest.TestCase):
     def test_all_resume_is_noop(self):
         self.run_stage(); self.assertEqual(self.backend.loads,['four','inpaint'])
         self.run_stage(resume=True); self.assertEqual(len(self.backend.calls),4)
+    def completed_scene(self):
+        plan=self.plan([0])
+        self.run_stage(plan=plan)
+        return plan,self.output/'scene_000000_photorealistic'
+
+    def assert_final_rejected_without_writes(self, plan, scene):
+        before={str(p.relative_to(scene)):core.sha(p) for p in scene.rglob('*')
+                if p.is_file() and not p.is_symlink()}
+        for require_final in (False,True):
+            with self.subTest(require_final=require_final),self.assertRaises(ValueError):
+                core.verify(plan,self.output,require_final)
+        for stage in ('all','inpaint'):
+            backend=FixtureBackend()
+            with self.subTest(stage=stage),self.assertRaises(ValueError):
+                core.run(plan,self.output,stage,True,backend)
+            self.assertEqual(backend.loads,[])
+            self.assertEqual(backend.calls,[])
+        after={str(p.relative_to(scene)):core.sha(p) for p in scene.rglob('*')
+               if p.is_file() and not p.is_symlink()}
+        self.assertEqual(before,after)
+
+    def test_whole_final_directory_missing_is_rejected(self):
+        plan,scene=self.completed_scene()
+        shutil.rmtree(scene/'final')
+        self.assert_final_rejected_without_writes(plan,scene)
+        self.assertFalse((scene/'final').exists())
+        for flags in ([],['--require-final']):
+            result=subprocess.run([sys.executable,'-m','scaffold','verify',
+                                   '--input',str(self.source),'--scene','0',
+                                   '--output',str(self.output),*flags],
+                                  cwd=core.ROOT,text=True,capture_output=True)
+            self.assertNotEqual(result.returncode,0)
+            self.assertIn('final directory missing',result.stderr)
+
+    def test_final_directory_symlink_is_rejected(self):
+        plan,scene=self.completed_scene()
+        (scene/'final').rename(self.root/'saved-final')
+        (scene/'final').symlink_to(self.root/'saved-final',target_is_directory=True)
+        self.assert_final_rejected_without_writes(plan,scene)
+        self.assertTrue((scene/'final').is_symlink())
+
+    def test_final_dangling_symlink_is_rejected(self):
+        plan,scene=self.completed_scene()
+        shutil.rmtree(scene/'final')
+        (scene/'final').symlink_to(self.root/'absent-final',target_is_directory=True)
+        self.assert_final_rejected_without_writes(plan,scene)
+        self.assertTrue((scene/'final').is_symlink())
+        self.assertFalse((scene/'final').exists())
+
+    def test_final_regular_file_is_rejected(self):
+        plan,scene=self.completed_scene()
+        shutil.rmtree(scene/'final')
+        (scene/'final').write_text('preserve this evidence')
+        self.assert_final_rejected_without_writes(plan,scene)
+
+    def test_unrecorded_dangling_final_is_rejected(self):
+        plan=self.plan([0]); self.run_stage('four',plan=plan)
+        scene=self.output/'scene_000000_photorealistic'
+        (scene/'final').symlink_to(self.root/'absent-final',target_is_directory=True)
+        self.assert_final_rejected_without_writes(plan,scene)
+
+    def test_intact_final_verify_and_resume_are_read_only(self):
+        plan,scene=self.completed_scene()
+        before={str(p.relative_to(scene)):core.sha(p) for p in scene.rglob('*') if p.is_file()}
+        for require_final in (False,True):
+            self.assertTrue(core.verify(plan,self.output,require_final)[0]['final'])
+        for stage in ('all','inpaint'):
+            backend=FixtureBackend()
+            core.run(plan,self.output,stage,True,backend)
+            self.assertEqual(backend.loads,[])
+            self.assertEqual(backend.calls,[])
+        self.assertEqual(before,{str(p.relative_to(scene)):core.sha(p) for p in scene.rglob('*') if p.is_file()})
+
     def test_no_overwrite(self):
         self.run_stage('four')
         with self.assertRaises(ValueError): self.run_stage('four')

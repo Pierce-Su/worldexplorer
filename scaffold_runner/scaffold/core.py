@@ -112,13 +112,19 @@ def inspect(scene_dir, expected):
     for stage,m in manifest['stages'].items(): check_stage(scene_dir,stage,m)
     for stage in ('four','inpaint'):
         reject(not (scene_dir/stage).exists() or stage in manifest['stages'],f'incomplete {stage}; preserve evidence and use new root')
-    if (scene_dir/'final').exists():
-        reject('final' in manifest,'incomplete final; use new root')
-        reject(assets(scene_dir/'final')==manifest['final'],'final hash mismatch')
+    final=scene_dir/'final'
+    # A completion record requires physical assets, not just a manifest key.
+    # is_symlink also catches dangling links that exists() deliberately hides.
+    reject(not final.is_symlink(),'symlink final forbidden')
+    if 'final' in manifest:
+        reject(final.is_dir(),'final directory missing or not a directory')
+        reject(assets(final)==manifest['final'],'final hash mismatch')
         for i in range(8):
             src=scene_dir/('four' if i%2==0 else 'inpaint')/(f'{i:03}.png' if i%2==0 else f'{i:03}_candidate_000.png')
             reject(sha(src)==manifest['final'].get(f'{i:03}.png'),'final mapping mismatch')
         reject(len(manifest['final'])==8,'final must have eight images')
+    else:
+        reject(not final.exists(),'incomplete final; use new root')
     return manifest
 
 def save_manifest(folder, manifest):

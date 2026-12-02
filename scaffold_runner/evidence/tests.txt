@@ -12,14 +12,20 @@ test_real_backend_stage_major_loads_one_depth_not_per_image (test_extra.ExtraTes
 test_symlink_and_final_corruption (test_extra.ExtraTests.test_symlink_and_final_corruption) ... ok
 test_all_resume_is_noop (test_runner.RunnerTests.test_all_resume_is_noop) ... ok
 test_fail_closed (test_runner.RunnerTests.test_fail_closed) ... ok
+test_final_dangling_symlink_is_rejected (test_runner.RunnerTests.test_final_dangling_symlink_is_rejected) ... ok
+test_final_directory_symlink_is_rejected (test_runner.RunnerTests.test_final_directory_symlink_is_rejected) ... ok
+test_final_regular_file_is_rejected (test_runner.RunnerTests.test_final_regular_file_is_rejected) ... ok
+test_intact_final_verify_and_resume_are_read_only (test_runner.RunnerTests.test_intact_final_verify_and_resume_are_read_only) ... ok
 test_mapping_suffix_and_plan_no_side_effects (test_runner.RunnerTests.test_mapping_suffix_and_plan_no_side_effects) ... ok
 test_mismatched_identity_source_seed_params (test_runner.RunnerTests.test_mismatched_identity_source_seed_params) ... ok
 test_missing_corrupt_and_hash_mismatch (test_runner.RunnerTests.test_missing_corrupt_and_hash_mismatch) ... ok
 test_no_overwrite (test_runner.RunnerTests.test_no_overwrite) ... ok
 test_partial_stage_never_overwritten (test_runner.RunnerTests.test_partial_stage_never_overwritten) ... ok
 test_two_calls_resume_and_load_counts (test_runner.RunnerTests.test_two_calls_resume_and_load_counts) ... ok
+test_unrecorded_dangling_final_is_rejected (test_runner.RunnerTests.test_unrecorded_dangling_final_is_rejected) ... ok
+test_whole_final_directory_missing_is_rejected (test_runner.RunnerTests.test_whole_final_directory_missing_is_rejected) ... ok
 
 ----------------------------------------------------------------------
-Ran 20 tests in 2.103s
+Ran 26 tests in 3.498s
 
 OK

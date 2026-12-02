@@ -74,7 +74,7 @@ python -m scaffold verify --input "$INPUT" --scene 0 --scene 501 --seed 0 --outp
 python -m scaffold verify --input "$INPUT" --scene 0 --scene 501 --seed 0 --output "$OUT" --require-final
 ```
 
-第一條允許只完成 four；第二條要求完整八張。核對所有 stage artifacts 的 SHA256、PNG 完整解碼與 final 方向／candidate0 hash mapping。缺圖、損毀、有效但被替換的 PNG、額外 stage artifact 都拒絕。verify 只核對已記錄的 backend/model identity，不重新讀模型；真正 resume 會重 hash 本地模型與當前套件版本並比對。verify 不是 GPU 可用性／視覺品質驗收，也不是具抗惡意竄改簽章的 manifest 系統。
+第一條允許只完成 four；第二條要求完整八張。只要 manifest 已記錄 final，兩種 verify 和所有 resume 都要求 final/ 是實體目錄，並核對完整八張 000.png..007.png；整個目錄遺失、一般檔案、symlink（含 dangling link）一律失敗，不會偷偷重建或重抽。未記錄卻已存在的 final 路徑同樣拒絕。核對所有 stage artifacts 的 SHA256、PNG 完整解碼與 final 方向／candidate0 hash mapping。缺圖、損毀、有效但被替換的 PNG、額外 stage artifact 都拒絕。verify 只核對已記錄的 backend/model identity，不重新讀模型；真正 resume 會重 hash 本地模型與當前套件版本並比對。verify 不是 GPU 可用性／視覺品質驗收，也不是具抗惡意竄改簽章的 manifest 系統。
 
 ## 5. Resume 或 all
 
