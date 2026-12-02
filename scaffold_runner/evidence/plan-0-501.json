@@ -1,0 +1,175 @@
+{
+  "scene_count": 2,
+  "layout": {
+    "0": [
+      {
+        "stage": "scaffold",
+        "input": "directional JSON prompts",
+        "input_files": [
+          "directional JSON: NWSE"
+        ],
+        "output": "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_1_scaffold",
+        "output_files": [
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_1_scaffold/four/{000,002,004,006}.png",
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_1_scaffold/inpaint/{001,003,005,007}_candidate_000.png",
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_1_scaffold/final/000.png..007.png"
+        ]
+      },
+      {
+        "stage": "expansion",
+        "input": "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_1_scaffold",
+        "input_files": [
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_1_scaffold/four/{000,002,004,006}.png",
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_1_scaffold/inpaint/{001,003,005,007}_candidate_000.png",
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_1_scaffold/final/000.png..007.png"
+        ],
+        "output": "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_2_expansion",
+        "output_files": [
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_2_expansion/payload/global_samples.pt",
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_2_expansion/payload/img2trajvid/<view>_<trajectory>/transforms.json",
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_2_expansion/payload/img2trajvid/<view>_<trajectory>/{input,samples-rgb}/*.png"
+        ]
+      },
+      {
+        "stage": "dataset",
+        "input": "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_2_expansion",
+        "input_files": [
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_2_expansion/payload/global_samples.pt",
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_2_expansion/payload/img2trajvid/<view>_<trajectory>/transforms.json",
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_2_expansion/payload/img2trajvid/<view>_<trajectory>/{input,samples-rgb}/*.png"
+        ],
+        "output": "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_3_dataset",
+        "output_files": [
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_3_dataset/payload/img2trajvid/transforms.json",
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_3_dataset/payload/img2trajvid/<view>_<trajectory>/{input,samples-rgb}/*.png"
+        ]
+      },
+      {
+        "stage": "vggt",
+        "input": "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_3_dataset",
+        "input_files": [
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_3_dataset/payload/img2trajvid/transforms.json",
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_3_dataset/payload/img2trajvid/<view>_<trajectory>/{input,samples-rgb}/*.png"
+        ],
+        "output": "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_4_vggt",
+        "output_files": [
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_4_vggt/payload/img2trajvid/transforms.json",
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_4_vggt/payload/img2trajvid/vggt_pcl.ply",
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_4_vggt/payload/img2trajvid/selected_for_vggt/*.png"
+        ]
+      },
+      {
+        "stage": "train",
+        "input": "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_4_vggt",
+        "input_files": [
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_4_vggt/payload/img2trajvid/transforms.json",
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_4_vggt/payload/img2trajvid/vggt_pcl.ply",
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_4_vggt/payload/img2trajvid/selected_for_vggt/*.png"
+        ],
+        "output": "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_5_train",
+        "output_files": [
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_5_train/payload/nerfstudio_output/**/config.yml",
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_5_train/payload/nerfstudio_output/**/nerfstudio_models/*.ckpt"
+        ]
+      },
+      {
+        "stage": "export",
+        "input": "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_5_train",
+        "input_files": [
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_5_train/payload/nerfstudio_output/**/config.yml",
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_5_train/payload/nerfstudio_output/**/nerfstudio_models/*.ckpt"
+        ],
+        "output": "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_6_export",
+        "output_files": [
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_6_export/payload/exports/splat.ply",
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0000/stage_6_export/payload/exports/splat_rotated.ply"
+        ]
+      }
+    ],
+    "501": [
+      {
+        "stage": "scaffold",
+        "input": "directional JSON prompts",
+        "input_files": [
+          "directional JSON: NWSE"
+        ],
+        "output": "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_1_scaffold",
+        "output_files": [
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_1_scaffold/four/{000,002,004,006}.png",
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_1_scaffold/inpaint/{001,003,005,007}_candidate_000.png",
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_1_scaffold/final/000.png..007.png"
+        ]
+      },
+      {
+        "stage": "expansion",
+        "input": "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_1_scaffold",
+        "input_files": [
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_1_scaffold/four/{000,002,004,006}.png",
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_1_scaffold/inpaint/{001,003,005,007}_candidate_000.png",
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_1_scaffold/final/000.png..007.png"
+        ],
+        "output": "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_2_expansion",
+        "output_files": [
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_2_expansion/payload/global_samples.pt",
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_2_expansion/payload/img2trajvid/<view>_<trajectory>/transforms.json",
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_2_expansion/payload/img2trajvid/<view>_<trajectory>/{input,samples-rgb}/*.png"
+        ]
+      },
+      {
+        "stage": "dataset",
+        "input": "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_2_expansion",
+        "input_files": [
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_2_expansion/payload/global_samples.pt",
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_2_expansion/payload/img2trajvid/<view>_<trajectory>/transforms.json",
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_2_expansion/payload/img2trajvid/<view>_<trajectory>/{input,samples-rgb}/*.png"
+        ],
+        "output": "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_3_dataset",
+        "output_files": [
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_3_dataset/payload/img2trajvid/transforms.json",
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_3_dataset/payload/img2trajvid/<view>_<trajectory>/{input,samples-rgb}/*.png"
+        ]
+      },
+      {
+        "stage": "vggt",
+        "input": "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_3_dataset",
+        "input_files": [
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_3_dataset/payload/img2trajvid/transforms.json",
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_3_dataset/payload/img2trajvid/<view>_<trajectory>/{input,samples-rgb}/*.png"
+        ],
+        "output": "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_4_vggt",
+        "output_files": [
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_4_vggt/payload/img2trajvid/transforms.json",
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_4_vggt/payload/img2trajvid/vggt_pcl.ply",
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_4_vggt/payload/img2trajvid/selected_for_vggt/*.png"
+        ]
+      },
+      {
+        "stage": "train",
+        "input": "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_4_vggt",
+        "input_files": [
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_4_vggt/payload/img2trajvid/transforms.json",
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_4_vggt/payload/img2trajvid/vggt_pcl.ply",
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_4_vggt/payload/img2trajvid/selected_for_vggt/*.png"
+        ],
+        "output": "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_5_train",
+        "output_files": [
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_5_train/payload/nerfstudio_output/**/config.yml",
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_5_train/payload/nerfstudio_output/**/nerfstudio_models/*.ckpt"
+        ]
+      },
+      {
+        "stage": "export",
+        "input": "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_5_train",
+        "input_files": [
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_5_train/payload/nerfstudio_output/**/config.yml",
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_5_train/payload/nerfstudio_output/**/nerfstudio_models/*.ckpt"
+        ],
+        "output": "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_6_export",
+        "output_files": [
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_6_export/payload/exports/splat.ply",
+          "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create/WorldExplorer/photorealistic/index_0501/stage_6_export/payload/exports/splat_rotated.ply"
+        ]
+      }
+    ]
+  }
+}

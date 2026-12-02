@@ -8,6 +8,7 @@ import tempfile
 import unittest
 from PIL import Image
 from scaffold import core
+from scaffold.layout import stage_root, method_root
 
 
 def document():
@@ -26,15 +27,15 @@ class FixtureBackend:
     def close(self): pass
     def four(self, spec, folder):
         self.calls.append(('four',spec['source_index']))
-        for i in (0,2,4,6): Image.new('RGB',(8,8),(i*30,20,40)).save(folder/f'{i:03}.png')
+        for i in (0,2,4,6): Image.new('RGB',(576,576),(i*30,20,40)).save(folder/f'{i:03}.png')
         return {'prompts': spec['effective_prompts'], 'seed':spec['four_seed']}
     def inpaint(self, spec, folder):
         self.calls.append(('inpaint',spec['source_index']))
         records=[]
         for j in (1,3,5,7):
-            for k in range(88):
-                Image.new('RGB',(8,8),(j*30,k,0)).save(folder/f'{j:03}_candidate_{k:03}.png')
-            records.append({'position':j,'selected':0,'candidate_count':88})
+            for k in range(1):
+                Image.new('RGB',(576,576),(j*30,k,0)).save(folder/f'{j:03}_candidate_{k:03}.png')
+            records.append({'position':j,'selected':0,'candidate_count':1})
         return records
 
 
@@ -51,16 +52,16 @@ class RunnerTests(unittest.TestCase):
         p=self.plan([0,501]); self.assertFalse(self.output.exists())
         self.assertEqual([s['source_index'] for s in p['scenes']],[0,501])
         self.assertEqual(p['scenes'][0]['effective_prompts'],[f'0 {d}{core.SUFFIX}' for d in core.DIRECTIONS])
-        self.assertEqual(p['parameters']['inpaint']['candidate_count'],88)
+        self.assertEqual(p['parameters']['inpaint']['candidate_count'],1)
     def test_two_calls_resume_and_load_counts(self):
         self.run_stage('four'); self.assertEqual(self.backend.loads,['four'])
-        before={p:core.sha(p) for p in self.output.glob('*/four/*.png')}
+        before={p:core.sha(p) for p in self.output.glob('WorldExplorer/photorealistic/index_*/stage_1_scaffold/four/*.png')}
         other=FixtureBackend(); core.run(self.plan(),self.output,'inpaint',True,other)
         self.assertEqual(other.loads,['inpaint']); self.assertTrue(all(core.sha(p)==h for p,h in before.items()))
         self.assertEqual([c[0] for c in other.calls],['inpaint','inpaint'])
-        self.assertEqual(len(list(self.output.glob('*/final/*.png'))),16)
+        self.assertEqual(len(list(self.output.glob('WorldExplorer/photorealistic/index_*/stage_1_scaffold/final/*.png'))),16)
         core.verify(self.plan(),self.output,True)
-        for scene in self.output.iterdir():
+        for scene in method_root(self.output).glob('index_*/stage_1_scaffold'):
             for j in (1,3,5,7): self.assertEqual(core.sha(scene/'final'/f'{j:03}.png'),core.sha(scene/'inpaint'/f'{j:03}_candidate_000.png'))
     def test_all_resume_is_noop(self):
         self.run_stage(); self.assertEqual(self.backend.loads,['four','inpaint'])
@@ -68,7 +69,7 @@ class RunnerTests(unittest.TestCase):
     def completed_scene(self):
         plan=self.plan([0])
         self.run_stage(plan=plan)
-        return plan,self.output/'scene_000000_photorealistic'
+        return plan,stage_root(self.output,0,'scaffold')
 
     def assert_final_rejected_without_writes(self, plan, scene):
         before={str(p.relative_to(scene)):core.sha(p) for p in scene.rglob('*')
@@ -122,7 +123,7 @@ class RunnerTests(unittest.TestCase):
 
     def test_unrecorded_dangling_final_is_rejected(self):
         plan=self.plan([0]); self.run_stage('four',plan=plan)
-        scene=self.output/'scene_000000_photorealistic'
+        scene=stage_root(self.output,0,'scaffold')
         (scene/'final').symlink_to(self.root/'absent-final',target_is_directory=True)
         self.assert_final_rejected_without_writes(plan,scene)
 
@@ -150,7 +151,7 @@ class RunnerTests(unittest.TestCase):
         self.backend.identity={'backend':'different'}
         with self.assertRaises(ValueError): self.run_stage('inpaint',True)
     def test_missing_corrupt_and_hash_mismatch(self):
-        self.run_stage('four'); image=next(self.output.glob('*/four/000.png')); data=image.read_bytes()
+        self.run_stage('four'); image=stage_root(self.output,0,'scaffold')/'four/000.png'; data=image.read_bytes()
         image.unlink()
         with self.assertRaises(ValueError): self.run_stage('inpaint',True)
         image.write_bytes(b'bad')
@@ -175,7 +176,7 @@ class RunnerTests(unittest.TestCase):
         with self.assertRaises(ValueError): self.plan([99])
         with self.assertRaises(ValueError): self.plan([0,0])
     def test_partial_stage_never_overwritten(self):
-        self.run_stage('four'); scene=next(self.output.iterdir()); (scene/'inpaint').mkdir()
+        self.run_stage('four'); scene=stage_root(self.output,0,'scaffold'); (scene/'inpaint').mkdir()
         (scene/'inpaint'/'partial').write_text('evidence')
         with self.assertRaises(ValueError): self.run_stage('inpaint',True)
         self.assertEqual((scene/'inpaint'/'partial').read_text(),'evidence')

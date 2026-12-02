@@ -12,6 +12,7 @@ import unittest
 from unittest.mock import patch
 from PIL import Image
 from scaffold import core
+from scaffold.layout import stage_root
 from scaffold.__main__ import main
 from scaffold.backend import UpstreamBackend
 from test_runner import document, FixtureBackend
@@ -37,8 +38,7 @@ class ExtraTests(unittest.TestCase):
         core.run(p,self.root/'b','four',False,FixtureBackend())
         core.run(p,self.root/'b','inpaint',True,FixtureBackend())
         for i in (0,501):
-            name=f'scene_{i:06}_photorealistic'
-            self.assertEqual(core.assets(self.root/'a'/name/'final'),core.assets(self.root/'b'/name/'final'))
+            self.assertEqual(core.assets(stage_root(self.root/'a',i,'scaffold')/'final'),core.assets(stage_root(self.root/'b',i,'scaffold')/'final'))
     def test_python_hash_seed_independent(self):
         outputs=[]
         for h in ('1','200'):
@@ -54,7 +54,7 @@ class ExtraTests(unittest.TestCase):
     def test_symlink_and_final_corruption(self):
         p=core.plan(self.source); out=self.root/'out'
         core.run(p,out,'all',False,FixtureBackend())
-        image=next(out.glob('*/final/001.png')); image.write_bytes(b'corrupt')
+        image=stage_root(out,0,'scaffold')/'final/001.png'; image.write_bytes(b'corrupt')
         with self.assertRaises(ValueError): core.verify(p,out,True)
         out2=self.root/'symlink'; out2.symlink_to(out,target_is_directory=True)
         with self.assertRaises(ValueError): core.run(p,out2,'four',True,FixtureBackend())
@@ -69,7 +69,7 @@ class ExtraTests(unittest.TestCase):
             def __call__(self,prompt,output_type='pil',num_inference_steps=50,generator=None,height=576,width=576,
                          guidance_scale=3.5,max_sequence_length=512,num_images_per_prompt=1,strength=1.0,eta=0.0,**kw):
                 generator.n+=1
-                return types.SimpleNamespace(images=[Image.new('RGB',(8,8),(1,2,3))])
+                return types.SimpleNamespace(images=[Image.new('RGB',(576,576),(1,2,3))])
             def enable_model_cpu_offload(self): pass
             def enable_attention_slicing(self,**kw): pass
         class Flux:

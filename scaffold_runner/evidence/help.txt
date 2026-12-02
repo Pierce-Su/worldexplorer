@@ -1,26 +1,35 @@
-usage: python -m scaffold [-h] --input INPUT [--scene SCENE] [--seed SEED]
-                          [--output OUTPUT] [--resume] [--require-final]
+usage: python -m scaffold [-h] [--config CONFIG] [--input INPUT]
+                          [--scene SCENE] [--seed SEED] [--output OUTPUT]
+                          [--resume] [--require-final] [--full]
+                          [--stage {scaffold,expansion,dataset,vggt,train,export}]
+                          [--from {scaffold,expansion,dataset,vggt,train,export}]
+                          [--to {scaffold,expansion,dataset,vggt,train,export}]
                           [--flux FLUX] [--inpaint-model INPAINT_MODEL]
                           [--depth DEPTH]
-                          {plan,four,inpaint,all,verify}
+                          {plan,validate,run,four,inpaint,all,verify,expansion,dataset,vggt,train,export}
 
-JSON → NWSE four views → eight scaffold views only. No expansion/video/3D
-path.
+JSON → eight scaffold views; explicit downstream stage/full pipeline
+execution.
 
 positional arguments:
-  {plan,four,inpaint,all,verify}
+  {plan,validate,run,four,inpaint,all,verify,expansion,dataset,vggt,train,export}
 
 options:
   -h, --help            show this help message and exit
-  --input INPUT         Project-authored four-direction sidecar JSON
-  --scene SCENE         Repeat to select source_index; default all
-  --seed SEED           Stable scene/four seed base; manual inpaint seed grid
-                        remains upstream fixed
-  --output OUTPUT       Isolated output root; not used or created by plan
-  --resume              Require matching provenance, never overwrite
-                        incomplete stages
-  --require-final       verify: require eight completed views
-  --flux FLUX           Local FLUX.1-dev diffusers snapshot (never downloaded)
+  --config CONFIG       Portable shared JSON configuration
+  --input INPUT         Project-authored directional sidecar JSON
+  --scene SCENE         Repeat source_index selection
+  --seed SEED           Stable four seed base; official fast corner seed
+                        remains 0
+  --output, --output-root OUTPUT
+                        Explicit absolute output_root; no default
+  --resume              Verify identity and physical outputs; never overwrite
+  --require-final       verify scaffold: require completed eight views
+  --full                Explicitly select scaffold through Gaussian export
+  --stage {scaffold,expansion,dataset,vggt,train,export}
+  --from {scaffold,expansion,dataset,vggt,train,export}
+  --to {scaffold,expansion,dataset,vggt,train,export}
+  --flux FLUX           Local FLUX snapshot
   --inpaint-model INPAINT_MODEL
-                        Local stable-diffusion-2-inpainting diffusers snapshot
-  --depth DEPTH         Local metric hypersim vitl .pth checkpoint
+                        Local SD2 inpaint snapshot
+  --depth DEPTH         Local metric depth checkpoint

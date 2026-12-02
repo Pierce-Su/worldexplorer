@@ -6,7 +6,7 @@ import json
 import os
 import sys
 from pathlib import Path
-from .core import PARAMETERS, SEEDS, SCALES, sha, reject
+from .core import PARAMETERS, sha, reject
 
 
 def tree_identity(path, directory):
@@ -112,20 +112,18 @@ class UpstreamBackend:
         for i in (0,2,4,6): shutil.copyfile(four/f'{i:03}.png',folder/f'{i:03}.png')
         records=[]
         for j,rotated_image,mask_image in project(str(folder),self.depth):
-            generators=[self.torch.Generator('cuda').manual_seed(seed) for seed in SEEDS]
-            for scale_index,guidance_scale in enumerate(SCALES):
-                for seed_index,generator in enumerate(generators):
-                    index=scale_index*len(SEEDS)+seed_index
-                    before=self.state(generator)
-                    result=self.pipe(prompt='blend',negative_prompt=PARAMETERS['inpaint']['negative_prompt'],
-                                     image=rotated_image,mask_image=mask_image,generator=generator,
-                                     guidance_scale=guidance_scale,height=576,width=576)
-                    result.images[0].save(folder/f'{j:03}_candidate_{index:03}.png')
-                    records.append({'position':j,'candidate_index':index,'candidate_count':88,'selected':index==0,
-                                    'actual_initial_seed':generator.initial_seed(),'guidance_scale':guidance_scale,
-                                    'generator_state_sha256_before':before,'prompt':'blend',
-                                    'negative_prompt':PARAMETERS['inpaint']['negative_prompt']})
-                    append_record(folder,records[-1])
+            # Official fast branch (pinned scaffold_generation.py L195-201).
+            generator=self.torch.Generator('cuda').manual_seed(0)
+            before=self.state(generator)
+            result=self.pipe(prompt='blend',negative_prompt=PARAMETERS['inpaint']['negative_prompt'],
+                             image=rotated_image,mask_image=mask_image,generator=generator,
+                             guidance_scale=7.0,height=576,width=576)
+            result.images[0].save(folder/f'{j:03}_candidate_000.png')
+            records.append({'position':j,'candidate_index':0,'candidate_count':1,'selected':True,
+                            'actual_initial_seed':generator.initial_seed(),'guidance_scale':7.0,
+                            'generator_state_sha256_before':before,'prompt':'blend',
+                            'negative_prompt':PARAMETERS['inpaint']['negative_prompt']})
+            append_record(folder,records[-1])
         return {'records':records,'effective_defaults':self.defaults,'parameters':PARAMETERS['inpaint']}
 
     def close(self):

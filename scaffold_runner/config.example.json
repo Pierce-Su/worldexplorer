@@ -1,0 +1,24 @@
+{
+  "schema": "worldexplorer-pipeline/v2",
+  "input": "/path/to/worldexplorer_photorealistic70_four_directions.v1.json",
+  "output_root": null,
+  "seed": 0,
+  "scenes": null,
+  "scaffold": {
+    "flux": "/path/to/local/FLUX.1-dev",
+    "inpaint": "/path/to/local/stable-diffusion-2-inpainting",
+    "depth": "/path/to/local/depth_anything_v2_metric_hypersim_vitl.pth"
+  },
+  "downstream": {
+    "translation_scaling": 3.0,
+    "trajectory_order": ["in", "left", "right", "up"],
+    "num_images_for_vggt": 40,
+    "weights": {
+      "seva": "/path/to/local/stable-virtual-camera",
+      "vae": "/path/to/local/sd-vae-ft-mse",
+      "clip": "/path/to/local/ViT-H-14-laion2b_s32b_b79k.pt",
+      "video_depth": "/path/to/local/video_depth_anything_vits.pth",
+      "vggt": "/path/to/local/VGGT-1B"
+    }
+  }
+}

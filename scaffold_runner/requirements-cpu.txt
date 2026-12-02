@@ -1,2 +1,4 @@
-# plan/help need only the standard library; tests/verify use Pillow.
+# plan/help use stdlib only; CPU verification/native trajectory tests:
 Pillow>=10
+numpy>=1.26
+PyYAML>=6

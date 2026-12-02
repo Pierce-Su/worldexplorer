@@ -6,7 +6,7 @@
   "tests_exit_code": 0,
   "tests_summary": [
     "----------------------------------------------------------------------",
-    "Ran 26 tests in 3.498s",
+    "Ran 49 tests in 26.294s",
     "",
     "OK"
   ],
@@ -14,14 +14,14 @@
   "plans": [
     {
       "command": [
-        "/home/pierce/.hermes/tools/python-3.14.7+20260901-linux-x64/bin/python",
+        "/home/pierce/.hermes/kanban/workspaces/t_3504fb1b/.venv/bin/python",
         "-m",
         "scaffold",
         "plan",
         "--input",
         "/home/pierce/Documents/research/E3DQA/worldexplorer-inputs/vv-t-directional-prompts-v1/worldexplorer_photorealistic70_four_directions.v1.json",
         "--output",
-        "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpsdyqbcst/plan-must-not-create",
+        "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create",
         "--flux",
         "/not-a-model"
       ],
@@ -99,20 +99,20 @@
         950,
         953
       ],
-      "code_identity": "be63832afe6e1449824d3df3a016dc29e4b272dd25e6991f3b15b63fb62fed45",
-      "stdout_sha256": "86ac5a100f27fee843ad1ec7b76aca25366299dda886a49edba4abda3b666658",
+      "code_identity": "e2f4ebf9514a75a878bfe574135c56d408f9ff8d3b0a5e83c92ebe305dd9e7bb",
+      "stdout_sha256": "ea770788b732f2f51601bfe088793e9d5ac56288cc39730db1a574f19fcc2830",
       "output_directory_created": false
     },
     {
       "command": [
-        "/home/pierce/.hermes/tools/python-3.14.7+20260901-linux-x64/bin/python",
+        "/home/pierce/.hermes/kanban/workspaces/t_3504fb1b/.venv/bin/python",
         "-m",
         "scaffold",
         "plan",
         "--input",
         "/home/pierce/Documents/research/E3DQA/worldexplorer-inputs/vv-t-directional-prompts-v1/worldexplorer_photorealistic70_four_directions.v1.json",
         "--output",
-        "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpsdyqbcst/plan-must-not-create",
+        "/home/pierce/.hermes/profiles/developer/cache/scratch/tmpfcocwc5j/plan-must-not-create",
         "--flux",
         "/not-a-model",
         "--scene",
@@ -126,11 +126,14 @@
         0,
         501
       ],
-      "code_identity": "be63832afe6e1449824d3df3a016dc29e4b272dd25e6991f3b15b63fb62fed45",
-      "stdout_sha256": "6aa61eca54898da8232c8e95e5be9b75a85780047c6ef06f495718c3d928a580",
+      "code_identity": "e2f4ebf9514a75a878bfe574135c56d408f9ff8d3b0a5e83c92ebe305dd9e7bb",
+      "stdout_sha256": "b4ffbe2503c417409f95397eaab2ac5a4b5b2263caefc30c95a3382806579ba5",
       "output_directory_created": false
     }
   ],
   "gpu_tested": false,
-  "limits": "CPU PNG fixture orchestration and real production methods with test-only doubles; no actual model import/CUDA/geometry inference/visual quality claim"
+  "limits": "CPU PNG fixture orchestration and real production methods with test-only doubles; no actual model import/CUDA/geometry inference/visual quality claim",
+  "baseline_tests": 26,
+  "current_tests": 49,
+  "added_tests": 23
 }

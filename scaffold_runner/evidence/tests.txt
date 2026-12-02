@@ -1,15 +1,40 @@
+
 test_default_drift_fails (test_backend.BackendContractTests.test_default_drift_fails) ... ok
 test_exact_geometry_extraction_and_license_hashes (test_backend.BackendContractTests.test_exact_geometry_extraction_and_license_hashes) ... ok
 test_help_no_heavy_imports (test_backend.BackendContractTests.test_help_no_heavy_imports) ... ok
 test_real_four_method_mapping_seed_and_suffix (test_backend.BackendContractTests.test_real_four_method_mapping_seed_and_suffix) ... ok
-test_real_inpaint_method_preserves_all_manual_candidates_and_rng_reuse (test_backend.BackendContractTests.test_real_inpaint_method_preserves_all_manual_candidates_and_rng_reuse) ... ok
+test_real_inpaint_method_official_fast_four_calls_seed0_guidance7 (test_backend.BackendContractTests.test_real_inpaint_method_official_fast_four_calls_seed0_guidance7) ... ok
 test_scaffold_import_boundary (test_backend.BackendContractTests.test_scaffold_import_boundary) ... ok
+test_export_yaml_node_rebase_preserves_tags_without_models (test_downstream.DownstreamTests.test_export_yaml_node_rebase_preserves_tags_without_models) ... ok
+test_identity_hashes_real_sources_and_tools_without_model_imports (test_downstream.DownstreamTests.test_identity_hashes_real_sources_and_tools_without_model_imports) ... ok
+test_import_and_bridges_are_lazy_and_syntax_valid (test_downstream.DownstreamTests.test_import_and_bridges_are_lazy_and_syntax_valid) ... ok
+test_missing_weights_explicit_and_no_model_import (test_downstream.DownstreamTests.test_missing_weights_explicit_and_no_model_import) ... ok
+test_native_depth_subprocess_contract_fails_closed (test_downstream.DownstreamTests.test_native_depth_subprocess_contract_fails_closed) ... test failure
+ok
+test_native_trajectory_generation_cpu_only (test_downstream.DownstreamTests.test_native_trajectory_generation_cpu_only) ... ok
+test_nonzero_subprocess_fails_closed (test_downstream.DownstreamTests.test_nonzero_subprocess_fails_closed) ... ok
+test_real_native_dataset_conversion_is_local_and_preserves_intrinsics (test_downstream.DownstreamTests.test_real_native_dataset_conversion_is_local_and_preserves_intrinsics) ... ok
+test_real_native_trajectory_templates_validate (test_downstream.DownstreamTests.test_real_native_trajectory_templates_validate) ... ok
+test_relocation_handles_stage_rename (test_downstream.DownstreamTests.test_relocation_handles_stage_rename) ... ok
+test_training_command_matches_native_scientific_options (test_downstream.DownstreamTests.test_training_command_matches_native_scientific_options) ... ok
 test_all_equals_separate_calls (test_extra.ExtraTests.test_all_equals_separate_calls) ... ok
 test_malformed_top_level_and_duplicate_keys (test_extra.ExtraTests.test_malformed_top_level_and_duplicate_keys) ... ok
 test_plan_blocks_all_model_imports_no_weight_or_output_access (test_extra.ExtraTests.test_plan_blocks_all_model_imports_no_weight_or_output_access) ... ok
 test_python_hash_seed_independent (test_extra.ExtraTests.test_python_hash_seed_independent) ... ok
 test_real_backend_stage_major_loads_one_depth_not_per_image (test_extra.ExtraTests.test_real_backend_stage_major_loads_one_depth_not_per_image) ... ok
 test_symlink_and_final_corruption (test_extra.ExtraTests.test_symlink_and_final_corruption) ... ok
+test_cli_help_plan_validate_never_import_models_or_read_weights (test_pipeline.PipelineTests.test_cli_help_plan_validate_never_import_models_or_read_weights) ... ok
+test_corrupt_frame_and_non_gaussian_output_rejected (test_pipeline.PipelineTests.test_corrupt_frame_and_non_gaussian_output_rejected) ... ok
+test_failure_stops_before_next_stage_and_preserves_evidence (test_pipeline.PipelineTests.test_failure_stops_before_next_stage_and_preserves_evidence) ... ok
+test_full_and_separate_stage_lineage (test_pipeline.PipelineTests.test_full_and_separate_stage_lineage) ... ok
+test_full_real_png_and_injected_executables_stage_major_and_noop (test_pipeline.PipelineTests.test_full_real_png_and_injected_executables_stage_major_and_noop) ... ok
+test_invalid_stage_ranges_rejected (test_pipeline.PipelineTests.test_invalid_stage_ranges_rejected) ... ok
+test_legacy_layout_and_schema_never_migrated (test_pipeline.PipelineTests.test_legacy_layout_and_schema_never_migrated) ... ok
+test_missing_predecessor_rejected_before_load (test_pipeline.PipelineTests.test_missing_predecessor_rejected_before_load) ... ok
+test_plan_validate_config_and_explicit_full_selection_no_side_effects (test_pipeline.PipelineTests.test_plan_validate_config_and_explicit_full_selection_no_side_effects) ... ok
+test_stage_inventory_extra_and_missing_payload_fail (test_pipeline.PipelineTests.test_stage_inventory_extra_and_missing_payload_fail) ... ok
+test_whole_stage_scene_and_scaffold_deletion_receipts_fail_closed (test_pipeline.PipelineTests.test_whole_stage_scene_and_scaffold_deletion_receipts_fail_closed) ... ok
+test_wrong_seed_source_code_model_and_effective_config_refuse_resume (test_pipeline.PipelineTests.test_wrong_seed_source_code_model_and_effective_config_refuse_resume) ... ok
 test_all_resume_is_noop (test_runner.RunnerTests.test_all_resume_is_noop) ... ok
 test_fail_closed (test_runner.RunnerTests.test_fail_closed) ... ok
 test_final_dangling_symlink_is_rejected (test_runner.RunnerTests.test_final_dangling_symlink_is_rejected) ... ok
@@ -26,6 +51,6 @@ test_unrecorded_dangling_final_is_rejected (test_runner.RunnerTests.test_unrecor
 test_whole_final_directory_missing_is_rejected (test_runner.RunnerTests.test_whole_final_directory_missing_is_rejected) ... ok
 
 ----------------------------------------------------------------------
-Ran 26 tests in 3.498s
+Ran 49 tests in 26.294s
 
 OK

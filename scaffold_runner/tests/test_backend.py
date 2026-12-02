@@ -47,7 +47,7 @@ class BackendContractTests(unittest.TestCase):
                 with Image.open(Path(tmp)/f'{i*2:03}.png') as image:
                     self.assertEqual(image.size,(8,8))
             self.assertEqual(details['records'][0]['actual_seed'],125)
-    def test_real_inpaint_method_preserves_all_manual_candidates_and_rng_reuse(self):
+    def test_real_inpaint_method_official_fast_four_calls_seed0_guidance7(self):
         b=self.backend('inpaint')
         def project(folder,depth):
             self.assertIs(depth,b.depth)
@@ -57,16 +57,18 @@ class BackendContractTests(unittest.TestCase):
             root=Path(tmp); (root/'four').mkdir(); (root/'inpaint').mkdir()
             for i in (0,2,4,6): Image.new('RGB',(8,8)).save(root/'four'/f'{i:03}.png')
             details=b.inpaint({},root/'inpaint')
-            self.assertEqual(len(b.pipe.calls),352)
-            self.assertEqual(len(list((root/'inpaint').glob('*candidate*'))),352)
+            self.assertEqual(len(b.pipe.calls),4)
+            self.assertEqual(len(list((root/'inpaint').glob('*candidate*'))),4)
             records=details['records']; self.assertEqual(sum(r['selected'] for r in records),4)
-            self.assertEqual([r['candidate_index'] for r in records[:88]],list(range(88)))
-            self.assertNotEqual(records[0]['generator_state_sha256_before'],records[8]['generator_state_sha256_before'])
-            self.assertEqual(records[0]['generator_state_sha256_before'],records[88]['generator_state_sha256_before'])
-            self.assertIs(b.pipe.calls[0][1]['generator'],b.pipe.calls[8][1]['generator'])
-            self.assertEqual([c[1]['guidance_scale'] for c in b.pipe.calls[:88]],[v for v in core.SCALES for _ in core.SEEDS])
+            self.assertEqual([r['candidate_index'] for r in records],[0]*4)
+            self.assertEqual(len({r['generator_state_sha256_before'] for r in records}),1)
+            self.assertEqual(len({id(c[1]['generator']) for c in b.pipe.calls}),4)
+            self.assertEqual([c[1]['guidance_scale'] for c in b.pipe.calls],[7.0]*4)
             for _,kw in b.pipe.calls:
                 self.assertEqual(kw['prompt'],'blend'); self.assertEqual(kw['negative_prompt'],core.NEGATIVE)
+                self.assertEqual(kw['generator'].device,'cuda'); self.assertEqual(kw['generator'].initial_seed(),0)
+                self.assertEqual(kw['height'],576); self.assertEqual(kw['width'],576)
+                self.assertEqual(kw['image'].mode,'RGB'); self.assertEqual(kw['mask_image'].mode,'L')
                 self.assertNotIn('num_inference_steps',kw) # preserves verified upstream default
     def test_default_drift_fails(self):
         class Bad:
