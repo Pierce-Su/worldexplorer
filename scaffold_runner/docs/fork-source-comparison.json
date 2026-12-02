@@ -1,0 +1,21 @@
+{
+  "fork": "https://github.com/Pierce-Su/worldexplorer",
+  "base_commit": "8e35ffd12a9f52344c73b9c6cad5ac77947aebf6",
+  "compared_files": {
+    "model/scaffold_generation.py": {
+      "official_sha256": "9964765a88f0287111a50734c74829912e64462a6719ae43c01f1b22aa853b98",
+      "fork_sha256": "193f831d4e16698865b2220fe19d21ab16084f7cae96982797145953813723d9",
+      "identical": false
+    },
+    "model/depth_utils.py": {
+      "official_sha256": "3b7fdf1ed33cdf8901f7d23ceed46e2a8fdbc9936f58397b2eba3f3f75e022b7",
+      "fork_sha256": "3b7fdf1ed33cdf8901f7d23ceed46e2a8fdbc9936f58397b2eba3f3f75e022b7",
+      "identical": true
+    },
+    "model/utils.py": {
+      "official_sha256": "20216495902e509776f3a407a7f44ad0797addadb811690a1fa1ae9396afc240",
+      "fork_sha256": "20216495902e509776f3a407a7f44ad0797addadb811690a1fa1ae9396afc240",
+      "identical": true
+    }
+  }
+}

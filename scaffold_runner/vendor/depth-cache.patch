@@ -1,0 +1,28 @@
+--- original/model/depth_utils.py
++++ model/depth_utils.py
+@@ -9,23 +9,11 @@
+ from .Depth_Anything_V2.metric_depth.depth_anything_v2.dpt import DepthAnythingV2
+ 
+ # Generate depth maps and point clouds from images.
+-def pcd_from_image(img_path, focal_length_x, focal_length_y, max_depth=20, outdir='./vis_pointcloud', ):
++def pcd_from_image(img_path, focal_length_x, focal_length_y, max_depth=20, outdir='./vis_pointcloud', *, depth_model):
+     # Determine the device to use (CUDA, MPS, or CPU)
+     DEVICE = 'cuda' if torch.cuda.is_available() else 'mps' if torch.backends.mps.is_available() else 'cpu'
+ 
+-    # Model configuration based on the chosen encoder
+-    model_configs = {
+-        'vits': {'encoder': 'vits', 'features': 64, 'out_channels': [48, 96, 192, 384]},
+-        'vitb': {'encoder': 'vitb', 'features': 128, 'out_channels': [96, 192, 384, 768]},
+-        'vitl': {'encoder': 'vitl', 'features': 256, 'out_channels': [256, 512, 1024, 1024]},
+-        'vitg': {'encoder': 'vitg', 'features': 384, 'out_channels': [1536, 1536, 1536, 1536]}
+-    }
+-
+-    # Initialize the DepthAnythingV2 model with the specified configuration
+-    depth_anything = DepthAnythingV2(**{**model_configs['vitl'], 'max_depth': max_depth})
+-    checkpoint_path = os.path.join(os.path.dirname(__file__), "Depth_Anything_V2/checkpoints/depth_anything_v2_metric_hypersim_vitl.pth")
+-    depth_anything.load_state_dict(torch.load(checkpoint_path, map_location='cpu'))
+-    depth_anything = depth_anything.to(DEVICE).eval()
++    depth_anything = depth_model
+ 
+     # Get the list of image files to process
+     if os.path.isfile(img_path):

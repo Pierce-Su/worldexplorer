@@ -1,0 +1,107 @@
+import copy
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from PIL import Image
+from scaffold import core
+
+
+def document():
+    return {'schema_version': core.SCHEMA, 'target': {'commit': core.PIN},
+            'direction_order': list(core.DIRECTIONS), 'source': {'metadata_sha256': 'a'*64},
+            'scenes': [{'source_index': n, 'variant': 'photorealistic', 'original_path': str(n),
+                        'original_caption': 'caption', 'source_caption_key': f'samples[index={n}].photorealistic.prompt',
+                        'prompts': {d: f'{n} {d}' for d in core.DIRECTIONS}} for n in (0,501)]}
+
+
+class FixtureBackend:
+    identity = {'backend': 'CPU-test-only', 'model': 'Pillow RGB fixtures'}
+    def __init__(self):
+        self.loads=[]; self.calls=[]
+    def load(self, stage): self.loads.append(stage)
+    def close(self): pass
+    def four(self, spec, folder):
+        self.calls.append(('four',spec['source_index']))
+        for i in (0,2,4,6): Image.new('RGB',(8,8),(i*30,20,40)).save(folder/f'{i:03}.png')
+        return {'prompts': spec['effective_prompts'], 'seed':spec['four_seed']}
+    def inpaint(self, spec, folder):
+        self.calls.append(('inpaint',spec['source_index']))
+        records=[]
+        for j in (1,3,5,7):
+            for k in range(88):
+                Image.new('RGB',(8,8),(j*30,k,0)).save(folder/f'{j:03}_candidate_{k:03}.png')
+            records.append({'position':j,'selected':0,'candidate_count':88})
+        return records
+
+
+class RunnerTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory(); self.root=Path(self.tmp.name)
+        self.source=self.root/'source.json'; self.source.write_text(json.dumps(document()))
+        self.output=self.root/'out'; self.backend=FixtureBackend()
+    def tearDown(self): self.tmp.cleanup()
+    def plan(self, ids=None, seed=0): return core.plan(self.source,ids,seed)
+    def run_stage(self,stage='all',resume=False,plan=None):
+        core.run(plan or self.plan(),self.output,stage,resume,self.backend)
+    def test_mapping_suffix_and_plan_no_side_effects(self):
+        p=self.plan([0,501]); self.assertFalse(self.output.exists())
+        self.assertEqual([s['source_index'] for s in p['scenes']],[0,501])
+        self.assertEqual(p['scenes'][0]['effective_prompts'],[f'0 {d}{core.SUFFIX}' for d in core.DIRECTIONS])
+        self.assertEqual(p['parameters']['inpaint']['candidate_count'],88)
+    def test_two_calls_resume_and_load_counts(self):
+        self.run_stage('four'); self.assertEqual(self.backend.loads,['four'])
+        before={p:core.sha(p) for p in self.output.glob('*/four/*.png')}
+        other=FixtureBackend(); core.run(self.plan(),self.output,'inpaint',True,other)
+        self.assertEqual(other.loads,['inpaint']); self.assertTrue(all(core.sha(p)==h for p,h in before.items()))
+        self.assertEqual([c[0] for c in other.calls],['inpaint','inpaint'])
+        self.assertEqual(len(list(self.output.glob('*/final/*.png'))),16)
+        core.verify(self.plan(),self.output,True)
+        for scene in self.output.iterdir():
+            for j in (1,3,5,7): self.assertEqual(core.sha(scene/'final'/f'{j:03}.png'),core.sha(scene/'inpaint'/f'{j:03}_candidate_000.png'))
+    def test_all_resume_is_noop(self):
+        self.run_stage(); self.assertEqual(self.backend.loads,['four','inpaint'])
+        self.run_stage(resume=True); self.assertEqual(len(self.backend.calls),4)
+    def test_no_overwrite(self):
+        self.run_stage('four')
+        with self.assertRaises(ValueError): self.run_stage('four')
+    def test_mismatched_identity_source_seed_params(self):
+        self.run_stage('four')
+        for field in ('source_sha256','code_identity','parameters'):
+            p=copy.deepcopy(self.plan()); p[field]='changed'
+            with self.assertRaises(ValueError): self.run_stage('inpaint',True,p)
+        with self.assertRaises(ValueError): self.run_stage('inpaint',True,self.plan(seed=1))
+        self.backend.identity={'backend':'different'}
+        with self.assertRaises(ValueError): self.run_stage('inpaint',True)
+    def test_missing_corrupt_and_hash_mismatch(self):
+        self.run_stage('four'); image=next(self.output.glob('*/four/000.png')); data=image.read_bytes()
+        image.unlink()
+        with self.assertRaises(ValueError): self.run_stage('inpaint',True)
+        image.write_bytes(b'bad')
+        with self.assertRaises(ValueError): self.run_stage('inpaint',True)
+        Image.new('RGB',(8,8),'blue').save(image)
+        with self.assertRaises(ValueError): self.run_stage('inpaint',True)
+        image.write_bytes(data); self.run_stage('inpaint',True)
+    def test_fail_closed(self):
+        for mutation in ('key','empty','duplicate','schema','suffix','variant','direction','index'):
+            doc=document()
+            if mutation=='key': del doc['scenes'][0]['prompts']['north']
+            if mutation=='empty': doc['scenes'][0]['prompts']['north']=' '
+            if mutation=='duplicate': doc['scenes'].append(doc['scenes'][0])
+            if mutation=='schema': doc['schema_version']='wrong'
+            if mutation=='suffix': doc['scenes'][0]['prompts']['north']+=core.SUFFIX
+            if mutation=='variant': doc['scenes'][0]['variant']='stylized'
+            if mutation=='direction': doc['direction_order'].reverse()
+            if mutation=='index': doc['scenes'][0]['source_index']=True
+            self.source.write_text(json.dumps(doc))
+            with self.subTest(mutation=mutation),self.assertRaises(ValueError): self.plan()
+        self.source.write_text(json.dumps(document()))
+        with self.assertRaises(ValueError): self.plan([99])
+        with self.assertRaises(ValueError): self.plan([0,0])
+    def test_partial_stage_never_overwritten(self):
+        self.run_stage('four'); scene=next(self.output.iterdir()); (scene/'inpaint').mkdir()
+        (scene/'inpaint'/'partial').write_text('evidence')
+        with self.assertRaises(ValueError): self.run_stage('inpaint',True)
+        self.assertEqual((scene/'inpaint'/'partial').read_text(),'evidence')
+
+if __name__=='__main__': unittest.main()

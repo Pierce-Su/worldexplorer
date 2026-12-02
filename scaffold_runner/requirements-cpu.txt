@@ -1,0 +1,2 @@
+# plan/help need only the standard library; tests/verify use Pillow.
+Pillow>=10

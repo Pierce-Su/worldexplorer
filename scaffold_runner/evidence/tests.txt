@@ -1,0 +1,25 @@
+test_default_drift_fails (test_backend.BackendContractTests.test_default_drift_fails) ... ok
+test_exact_geometry_extraction_and_license_hashes (test_backend.BackendContractTests.test_exact_geometry_extraction_and_license_hashes) ... ok
+test_help_no_heavy_imports (test_backend.BackendContractTests.test_help_no_heavy_imports) ... ok
+test_real_four_method_mapping_seed_and_suffix (test_backend.BackendContractTests.test_real_four_method_mapping_seed_and_suffix) ... ok
+test_real_inpaint_method_preserves_all_manual_candidates_and_rng_reuse (test_backend.BackendContractTests.test_real_inpaint_method_preserves_all_manual_candidates_and_rng_reuse) ... ok
+test_scaffold_import_boundary (test_backend.BackendContractTests.test_scaffold_import_boundary) ... ok
+test_all_equals_separate_calls (test_extra.ExtraTests.test_all_equals_separate_calls) ... ok
+test_malformed_top_level_and_duplicate_keys (test_extra.ExtraTests.test_malformed_top_level_and_duplicate_keys) ... ok
+test_plan_blocks_all_model_imports_no_weight_or_output_access (test_extra.ExtraTests.test_plan_blocks_all_model_imports_no_weight_or_output_access) ... ok
+test_python_hash_seed_independent (test_extra.ExtraTests.test_python_hash_seed_independent) ... ok
+test_real_backend_stage_major_loads_one_depth_not_per_image (test_extra.ExtraTests.test_real_backend_stage_major_loads_one_depth_not_per_image) ... ok
+test_symlink_and_final_corruption (test_extra.ExtraTests.test_symlink_and_final_corruption) ... ok
+test_all_resume_is_noop (test_runner.RunnerTests.test_all_resume_is_noop) ... ok
+test_fail_closed (test_runner.RunnerTests.test_fail_closed) ... ok
+test_mapping_suffix_and_plan_no_side_effects (test_runner.RunnerTests.test_mapping_suffix_and_plan_no_side_effects) ... ok
+test_mismatched_identity_source_seed_params (test_runner.RunnerTests.test_mismatched_identity_source_seed_params) ... ok
+test_missing_corrupt_and_hash_mismatch (test_runner.RunnerTests.test_missing_corrupt_and_hash_mismatch) ... ok
+test_no_overwrite (test_runner.RunnerTests.test_no_overwrite) ... ok
+test_partial_stage_never_overwritten (test_runner.RunnerTests.test_partial_stage_never_overwritten) ... ok
+test_two_calls_resume_and_load_counts (test_runner.RunnerTests.test_two_calls_resume_and_load_counts) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 1.983s
+
+OK

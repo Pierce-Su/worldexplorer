@@ -1,0 +1,26 @@
+usage: python -m scaffold [-h] --input INPUT [--scene SCENE] [--seed SEED]
+                          [--output OUTPUT] [--resume] [--require-final]
+                          [--flux FLUX] [--inpaint-model INPAINT_MODEL]
+                          [--depth DEPTH]
+                          {plan,four,inpaint,all,verify}
+
+JSON → NWSE four views → eight scaffold views only. No expansion/video/3D
+path.
+
+positional arguments:
+  {plan,four,inpaint,all,verify}
+
+options:
+  -h, --help            show this help message and exit
+  --input INPUT         Project-authored four-direction sidecar JSON
+  --scene SCENE         Repeat to select source_index; default all
+  --seed SEED           Stable scene/four seed base; manual inpaint seed grid
+                        remains upstream fixed
+  --output OUTPUT       Isolated output root; not used or created by plan
+  --resume              Require matching provenance, never overwrite
+                        incomplete stages
+  --require-final       verify: require eight completed views
+  --flux FLUX           Local FLUX.1-dev diffusers snapshot (never downloaded)
+  --inpaint-model INPAINT_MODEL
+                        Local stable-diffusion-2-inpainting diffusers snapshot
+  --depth DEPTH         Local metric hypersim vitl .pth checkpoint
