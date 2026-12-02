@@ -20,6 +20,6 @@ test_partial_stage_never_overwritten (test_runner.RunnerTests.test_partial_stage
 test_two_calls_resume_and_load_counts (test_runner.RunnerTests.test_two_calls_resume_and_load_counts) ... ok
 
 ----------------------------------------------------------------------
-Ran 20 tests in 1.983s
+Ran 20 tests in 2.103s
 
 OK

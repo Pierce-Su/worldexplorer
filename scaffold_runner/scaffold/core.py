@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil
 
 PIN = 'e661fcc71fb6cf087bcd9cc676345e30e11aa6b2'
+FORK_BASE = '8e35ffd12a9f52344c73b9c6cad5ac77947aebf6'
 SCHEMA = 'worldexplorer-caption-sidecar/v1'
 DIRECTIONS = ('north','west','south','east')
 SUFFIX = ', with the horizon line centered, shot from an eye-level, straight-on camera, with no tilt'
@@ -69,6 +70,8 @@ def plan(source, ids=None, seed=0):
         item['four_seed']=int(digest([seed,s['source_index'],'four'])[:15],16)
         specs.append(item)
     return {'schema':'scaffold-run/v1','source_sha256':sha(source),'upstream_commit':PIN,
+            'fork_repository':'https://github.com/Pierce-Su/worldexplorer','fork_base_commit':FORK_BASE,
+            'model_ids':{'flux':'black-forest-labs/FLUX.1-dev','inpaint':'sd2-community/stable-diffusion-2-inpainting','depth':'depth_anything_v2_metric_hypersim_vitl'},
             'code_identity':code_identity(),'base_seed':seed,'parameters':PARAMETERS,
             'selection_policy':'manual candidate index 0; all 88 upstream candidates retained',
             'scenes':specs,'scene_count':len(specs)}

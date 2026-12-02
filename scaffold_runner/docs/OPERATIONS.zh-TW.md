@@ -118,6 +118,8 @@ python tools/vendor_source.py /path/to/clean-official-checkout-at-e661fcc71fb6cf
 
 程式交付：fork branch/commit、scaffold_runner/ code/tests/docs/vendor；portable tar.gz 只含這些程式／文件／測試，不含模型、cache、正式輸出或原圖。手冊與 code package 作為本卡 artifacts 交 PM；PM 獨立驗收與對外交付。
 
+維護者已 commit/push 後，可在 Python >=3.12 的 CPU 主機執行 `python tools/package.py`：讀回 remote branch SHA 必須等於本地 HEAD，以 git archive 打包已追蹤的 scaffold_runner/，解壓實跑 tests/help，產出 `.deliverables/` 下 tar.gz、portable-tests.txt、delivery-receipt.json（包含 commit URL、archive SHA256）。原始 vendored code/license/diff 的既有 trailing whitespace 刻意保留以維持來源 hashes；新寫 scaffold/tests/tools/docs 已另外通過 git diff --check。
+
 ## 已驗證與未驗證
 
 已驗證：實際 CPU tests、--help、正式 70 景 plan、0+501 選景 plan；精確結果見 evidence/cpu-validation.json 與 tests.txt。

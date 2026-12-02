@@ -6,7 +6,7 @@
   "tests_exit_code": 0,
   "tests_summary": [
     "----------------------------------------------------------------------",
-    "Ran 20 tests in 1.983s",
+    "Ran 20 tests in 2.103s",
     "",
     "OK"
   ],
@@ -21,7 +21,7 @@
         "--input",
         "/home/pierce/Documents/research/E3DQA/worldexplorer-inputs/vv-t-directional-prompts-v1/worldexplorer_photorealistic70_four_directions.v1.json",
         "--output",
-        "/home/pierce/.hermes/profiles/developer/cache/scratch/tmp8r7kf0dr/plan-must-not-create",
+        "/home/pierce/.hermes/profiles/developer/cache/scratch/tmp0fxkpafu/plan-must-not-create",
         "--flux",
         "/not-a-model"
       ],
@@ -99,8 +99,8 @@
         950,
         953
       ],
-      "code_identity": "2e87a4e1ff2992a83ee20adf1cf2b96f6d25c4047529a5fd18aa76116056e151",
-      "stdout_sha256": "0de7458f7495ddfe238fbd67895f2a8fe63e5ad2e7e72366162f0ed7d50cb9c8",
+      "code_identity": "852a22afc868477503a7edfce476bce0cadabd483ef8df9f34813ed0cd2b906a",
+      "stdout_sha256": "51b1ae970b28e3b7691fafb3fe23f46a113af31048e65305aeff4a6ebccd9fd5",
       "output_directory_created": false
     },
     {
@@ -112,7 +112,7 @@
         "--input",
         "/home/pierce/Documents/research/E3DQA/worldexplorer-inputs/vv-t-directional-prompts-v1/worldexplorer_photorealistic70_four_directions.v1.json",
         "--output",
-        "/home/pierce/.hermes/profiles/developer/cache/scratch/tmp8r7kf0dr/plan-must-not-create",
+        "/home/pierce/.hermes/profiles/developer/cache/scratch/tmp0fxkpafu/plan-must-not-create",
         "--flux",
         "/not-a-model",
         "--scene",
@@ -126,8 +126,8 @@
         0,
         501
       ],
-      "code_identity": "2e87a4e1ff2992a83ee20adf1cf2b96f6d25c4047529a5fd18aa76116056e151",
-      "stdout_sha256": "634f41b915452726152681a519d976ee528aacb58f11a459ec8928459c851aa6",
+      "code_identity": "852a22afc868477503a7edfce476bce0cadabd483ef8df9f34813ed0cd2b906a",
+      "stdout_sha256": "47dbaae1733b4831989b5b8e37a66d883ea7bf99461688879b648f0ea20b7e69",
       "output_directory_created": false
     }
   ],
