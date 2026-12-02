@@ -1,0 +1,10 @@
+[
+  {
+    "source_index": 0,
+    "stages": [
+      "four",
+      "inpaint"
+    ],
+    "final": true
+  }
+]

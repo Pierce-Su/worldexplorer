@@ -1,0 +1,38 @@
+{
+  "phase": "first",
+  "exit_code": 0,
+  "wall_seconds": 535.3246811488643,
+  "driver_sha256": "0ca78fba16e9d1a18b792a4eba18bcd99d15f7a731a623ad2c80ab77289f2107",
+  "events": [
+    {
+      "kind": "initialize_and_hash_models",
+      "seconds": 100.80337622296065
+    },
+    {
+      "kind": "load",
+      "seconds": 8.017172849737108,
+      "stage": "four"
+    },
+    {
+      "kind": "four",
+      "seconds": 371.54293601354584,
+      "source_index": 0,
+      "peak_torch_allocated_bytes": 24009432576
+    },
+    {
+      "kind": "load",
+      "seconds": 12.502087426371872,
+      "stage": "inpaint"
+    },
+    {
+      "kind": "depth_projection_fastinpaint",
+      "seconds": 34.99962043808773,
+      "source_index": 0,
+      "peak_torch_allocated_bytes": 4198302720
+    },
+    {
+      "kind": "verify",
+      "seconds": 0.26682054717093706
+    }
+  ]
+}

@@ -1,0 +1,461 @@
+{
+  "files": [
+    {
+      "repo": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "path": "/workspace/models/FLUX.1-dev/.gitattributes",
+      "bytes": 1655,
+      "sha256": "748878225682b19c0d6b285019440f8881aa1bf89d66941660f12d6e938184db",
+      "hub_lfs_sha256": null
+    },
+    {
+      "repo": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "path": "/workspace/models/FLUX.1-dev/LICENSE.md",
+      "bytes": 18621,
+      "sha256": "6f7b3d94ddd94380a4dc2d1211ed57883d320dea96f4393b34d4a454041029e1",
+      "hub_lfs_sha256": null
+    },
+    {
+      "repo": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "path": "/workspace/models/FLUX.1-dev/README.md",
+      "bytes": 4690,
+      "sha256": "b6c31667f921e2c43d7a7c69e9667468aab8c8b2ce54ce25d52605043c7bc7f3",
+      "hub_lfs_sha256": null
+    },
+    {
+      "repo": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "path": "/workspace/models/FLUX.1-dev/ae.safetensors",
+      "bytes": 335304388,
+      "sha256": "afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38",
+      "hub_lfs_sha256": "afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38"
+    },
+    {
+      "repo": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "path": "/workspace/models/FLUX.1-dev/dev_grid.jpg",
+      "bytes": 1301528,
+      "sha256": "37a587d0ff3d9dda0d8ab59d65342c0242ffb909573d8d998d599e3401d3d7e9",
+      "hub_lfs_sha256": "37a587d0ff3d9dda0d8ab59d65342c0242ffb909573d8d998d599e3401d3d7e9"
+    },
+    {
+      "repo": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "path": "/workspace/models/FLUX.1-dev/flux1-dev.safetensors",
+      "bytes": 23802932552,
+      "sha256": "4610115bb0c89560703c892c59ac2742fa821e60ef5871b33493ba544683abd7",
+      "hub_lfs_sha256": "4610115bb0c89560703c892c59ac2742fa821e60ef5871b33493ba544683abd7"
+    },
+    {
+      "repo": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "path": "/workspace/models/FLUX.1-dev/model_index.json",
+      "bytes": 536,
+      "sha256": "24946df21ff25e210486b5f6b14208983a90c9c73f8d48cfa724c0e4e03f7201",
+      "hub_lfs_sha256": null
+    },
+    {
+      "repo": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "path": "/workspace/models/FLUX.1-dev/scheduler/scheduler_config.json",
+      "bytes": 273,
+      "sha256": "63b6d2fa93579e383a308009bfd5ae12e61f8950017dd749302f8d54bb3520b6",
+      "hub_lfs_sha256": null
+    },
+    {
+      "repo": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "path": "/workspace/models/FLUX.1-dev/text_encoder/config.json",
+      "bytes": 613,
+      "sha256": "d79d5c8c6ce85112a923d621a5412886ddbbb0636210fc0f72f450582e675542",
+      "hub_lfs_sha256": null
+    },
+    {
+      "repo": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "path": "/workspace/models/FLUX.1-dev/text_encoder/model.safetensors",
+      "bytes": 246144352,
+      "sha256": "893d67a23f4693ed42cdab4cbad7fe3e727cf59609c40da28a46b5470f9ed082",
+      "hub_lfs_sha256": "893d67a23f4693ed42cdab4cbad7fe3e727cf59609c40da28a46b5470f9ed082"
+    },
+    {
+      "repo": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "path": "/workspace/models/FLUX.1-dev/text_encoder_2/config.json",
+      "bytes": 782,
+      "sha256": "9001e5a8ae0571a362f806b87b6105dd1a15c33dca237b606d2561164109beeb",
+      "hub_lfs_sha256": null
+    },
+    {
+      "repo": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "path": "/workspace/models/FLUX.1-dev/text_encoder_2/model-00001-of-00002.safetensors",
+      "bytes": 4994582224,
+      "sha256": "ec87bffd1923e8b2774a6d240c922a41f6143081d52cf83b8fe39e9d838c893e",
+      "hub_lfs_sha256": "ec87bffd1923e8b2774a6d240c922a41f6143081d52cf83b8fe39e9d838c893e"
+    },
+    {
+      "repo": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "path": "/workspace/models/FLUX.1-dev/text_encoder_2/model-00002-of-00002.safetensors",
+      "bytes": 4530066360,
+      "sha256": "a5640855b301fcdbceddfa90ae8066cd9414aff020552a201a255ecf2059da00",
+      "hub_lfs_sha256": "a5640855b301fcdbceddfa90ae8066cd9414aff020552a201a255ecf2059da00"
+    },
+    {
+      "repo": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "path": "/workspace/models/FLUX.1-dev/text_encoder_2/model.safetensors.index.json",
+      "bytes": 19885,
+      "sha256": "3bacec0f0cf392399d4a385908f67dd73df99c9e9cfee669f148858ba9fbdb0a",
+      "hub_lfs_sha256": null
+    },
+    {
+      "repo": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "path": "/workspace/models/FLUX.1-dev/tokenizer/merges.txt",
+      "bytes": 524619,
+      "sha256": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+      "hub_lfs_sha256": null
+    },
+    {
+      "repo": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "path": "/workspace/models/FLUX.1-dev/tokenizer/special_tokens_map.json",
+      "bytes": 588,
+      "sha256": "2cdb3b8331a60c92fc1e55a13e9fd61fd2293c5a51275fdcccd62b780052530e",
+      "hub_lfs_sha256": null
+    },
+    {
+      "repo": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "path": "/workspace/models/FLUX.1-dev/tokenizer/tokenizer_config.json",
+      "bytes": 705,
+      "sha256": "6bdcee9ccce2a16ca2b4c0c5ed00b42c50ea225f4472a8c4c1e963a2902c2881",
+      "hub_lfs_sha256": null
+    },
+    {
+      "repo": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "path": "/workspace/models/FLUX.1-dev/tokenizer/vocab.json",
+      "bytes": 1059962,
+      "sha256": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349",
+      "hub_lfs_sha256": null
+    },
+    {
+      "repo": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "path": "/workspace/models/FLUX.1-dev/tokenizer_2/special_tokens_map.json",
+      "bytes": 2543,
+      "sha256": "7a1985a994c41886db38c719d2a3d2f40606663cc19d7c5d6a85d349320e06d2",
+      "hub_lfs_sha256": null
+    },
+    {
+      "repo": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "path": "/workspace/models/FLUX.1-dev/tokenizer_2/spiece.model",
+      "bytes": 791656,
+      "sha256": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+      "hub_lfs_sha256": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86"
+    },
+    {
+      "repo": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "path": "/workspace/models/FLUX.1-dev/tokenizer_2/tokenizer.json",
+      "bytes": 2424235,
+      "sha256": "f5dfec163765e18e270537fe896c49f5fad74db1525641d9b255a3008b999596",
+      "hub_lfs_sha256": null
+    },
+    {
+      "repo": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "path": "/workspace/models/FLUX.1-dev/tokenizer_2/tokenizer_config.json",
+      "bytes": 20817,
+      "sha256": "1a3d2db64215ed77854dd4208aac5f8361c1b5471cabd19c0ef1472d1a895eb0",
+      "hub_lfs_sha256": null
+    },
+    {
+      "repo": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "path": "/workspace/models/FLUX.1-dev/transformer/config.json",
+      "bytes": 378,
+      "sha256": "4f601e115ed85ab891646f03d17dca39d61278eca4b618e8c642cad71495fee8",
+      "hub_lfs_sha256": null
+    },
+    {
+      "repo": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "path": "/workspace/models/FLUX.1-dev/transformer/diffusion_pytorch_model-00001-of-00003.safetensors",
+      "bytes": 9983040304,
+      "sha256": "d86a3038eacaa720682cb9b1da3c49fecf8a3ded605af4def6061eaa18903eb8",
+      "hub_lfs_sha256": "d86a3038eacaa720682cb9b1da3c49fecf8a3ded605af4def6061eaa18903eb8"
+    },
+    {
+      "repo": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "path": "/workspace/models/FLUX.1-dev/transformer/diffusion_pytorch_model-00002-of-00003.safetensors",
+      "bytes": 9949328904,
+      "sha256": "5e830704a83aa938dfaf23da308100a1c44b83fa084283abf1d163ea727e5f7a",
+      "hub_lfs_sha256": "5e830704a83aa938dfaf23da308100a1c44b83fa084283abf1d163ea727e5f7a"
+    },
+    {
+      "repo": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "path": "/workspace/models/FLUX.1-dev/transformer/diffusion_pytorch_model-00003-of-00003.safetensors",
+      "bytes": 3870584832,
+      "sha256": "0d9c7c663217d1c3d44a6deed4e1cf1ac09fbc2c4137c47de1e3d74c959833de",
+      "hub_lfs_sha256": "0d9c7c663217d1c3d44a6deed4e1cf1ac09fbc2c4137c47de1e3d74c959833de"
+    },
+    {
+      "repo": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "path": "/workspace/models/FLUX.1-dev/transformer/diffusion_pytorch_model.safetensors.index.json",
+      "bytes": 121262,
+      "sha256": "780ee2abafdd8abcb64d97be0154f1481f51e3cce1899fbad98723e4fb6c15e0",
+      "hub_lfs_sha256": null
+    },
+    {
+      "repo": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "path": "/workspace/models/FLUX.1-dev/vae/config.json",
+      "bytes": 820,
+      "sha256": "ad6f0acb584ceb3d136d1e32b684dec65db24bffe9223df2bac0b45539d4e6b5",
+      "hub_lfs_sha256": null
+    },
+    {
+      "repo": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "path": "/workspace/models/FLUX.1-dev/vae/diffusion_pytorch_model.safetensors",
+      "bytes": 167666902,
+      "sha256": "f5b59a26851551b67ae1fe58d32e76486e1e812def4696a4bea97f16604d40a3",
+      "hub_lfs_sha256": "f5b59a26851551b67ae1fe58d32e76486e1e812def4696a4bea97f16604d40a3"
+    },
+    {
+      "repo": "sd2-community/stable-diffusion-2-inpainting",
+      "revision": "5f74973cbb64c8568780732c17f43eb269d63a0d",
+      "path": "/workspace/models/stable-diffusion-2-inpainting/.gitattributes",
+      "bytes": 1533,
+      "sha256": "8c27cb501e50d36bcd66ca9d9dfee4a421c0062d11d77ba380e82143eb5e281f",
+      "hub_lfs_sha256": null
+    },
+    {
+      "repo": "sd2-community/stable-diffusion-2-inpainting",
+      "revision": "5f74973cbb64c8568780732c17f43eb269d63a0d",
+      "path": "/workspace/models/stable-diffusion-2-inpainting/512-inpainting-ema.ckpt",
+      "bytes": 5214921607,
+      "sha256": "2a208a7ded5d42dcb0c0ec908b23c631002091e06afe7e76d16cd11079f8d4e3",
+      "hub_lfs_sha256": "2a208a7ded5d42dcb0c0ec908b23c631002091e06afe7e76d16cd11079f8d4e3"
+    },
+    {
+      "repo": "sd2-community/stable-diffusion-2-inpainting",
+      "revision": "5f74973cbb64c8568780732c17f43eb269d63a0d",
+      "path": "/workspace/models/stable-diffusion-2-inpainting/512-inpainting-ema.safetensors",
+      "bytes": 5214662094,
+      "sha256": "b29e2ed9a8fe58e76f7e801bda091d23738bd74c1da3f339bcbe2d40922fcb60",
+      "hub_lfs_sha256": "b29e2ed9a8fe58e76f7e801bda091d23738bd74c1da3f339bcbe2d40922fcb60"
+    },
+    {
+      "repo": "sd2-community/stable-diffusion-2-inpainting",
+      "revision": "5f74973cbb64c8568780732c17f43eb269d63a0d",
+      "path": "/workspace/models/stable-diffusion-2-inpainting/README.md",
+      "bytes": 13272,
+      "sha256": "cf5f63a942451b9972c4c0437f5b58de7a6f1e83284a9b4591fc9aea155764ac",
+      "hub_lfs_sha256": null
+    },
+    {
+      "repo": "sd2-community/stable-diffusion-2-inpainting",
+      "revision": "5f74973cbb64c8568780732c17f43eb269d63a0d",
+      "path": "/workspace/models/stable-diffusion-2-inpainting/feature_extractor/preprocessor_config.json",
+      "bytes": 342,
+      "sha256": "2a1da83b5e1032aaeef397552ddb408dca0d8cd1dc58f61bf6abf38d6f33a0a2",
+      "hub_lfs_sha256": null
+    },
+    {
+      "repo": "sd2-community/stable-diffusion-2-inpainting",
+      "revision": "5f74973cbb64c8568780732c17f43eb269d63a0d",
+      "path": "/workspace/models/stable-diffusion-2-inpainting/merged-leopards.png",
+      "bytes": 4958974,
+      "sha256": "94a05d717a340d7b240283e72e91984e82093750ba066aa05ab0759188467e69",
+      "hub_lfs_sha256": "94a05d717a340d7b240283e72e91984e82093750ba066aa05ab0759188467e69"
+    },
+    {
+      "repo": "sd2-community/stable-diffusion-2-inpainting",
+      "revision": "5f74973cbb64c8568780732c17f43eb269d63a0d",
+      "path": "/workspace/models/stable-diffusion-2-inpainting/model_index.json",
+      "bytes": 544,
+      "sha256": "af482af150c3f493066861bdf1b5208a35ed15e530c1fb6eb144c85e42a1114c",
+      "hub_lfs_sha256": null
+    },
+    {
+      "repo": "sd2-community/stable-diffusion-2-inpainting",
+      "revision": "5f74973cbb64c8568780732c17f43eb269d63a0d",
+      "path": "/workspace/models/stable-diffusion-2-inpainting/scheduler/scheduler_config.json",
+      "bytes": 308,
+      "sha256": "7a8564e9760e67ab1bea23709a1f24f4008c88535f149d0ef637e3d51556189d",
+      "hub_lfs_sha256": null
+    },
+    {
+      "repo": "sd2-community/stable-diffusion-2-inpainting",
+      "revision": "5f74973cbb64c8568780732c17f43eb269d63a0d",
+      "path": "/workspace/models/stable-diffusion-2-inpainting/text_encoder/config.json",
+      "bytes": 638,
+      "sha256": "defee35258ea6821568d9dffbc63edb3eb7c194d83f147b087f733897547f024",
+      "hub_lfs_sha256": null
+    },
+    {
+      "repo": "sd2-community/stable-diffusion-2-inpainting",
+      "revision": "5f74973cbb64c8568780732c17f43eb269d63a0d",
+      "path": "/workspace/models/stable-diffusion-2-inpainting/text_encoder/model.fp16.safetensors",
+      "bytes": 680821096,
+      "sha256": "681c555376658c81dc273f2d737a2aeb23ddb6d1d8e5b3a7064636d359a22668",
+      "hub_lfs_sha256": "681c555376658c81dc273f2d737a2aeb23ddb6d1d8e5b3a7064636d359a22668"
+    },
+    {
+      "repo": "sd2-community/stable-diffusion-2-inpainting",
+      "revision": "5f74973cbb64c8568780732c17f43eb269d63a0d",
+      "path": "/workspace/models/stable-diffusion-2-inpainting/text_encoder/model.safetensors",
+      "bytes": 1361597018,
+      "sha256": "cce6febb0b6d876ee5eb24af35e27e764eb4f9b1d0b7c026c8c3333d4cfc916c",
+      "hub_lfs_sha256": "cce6febb0b6d876ee5eb24af35e27e764eb4f9b1d0b7c026c8c3333d4cfc916c"
+    },
+    {
+      "repo": "sd2-community/stable-diffusion-2-inpainting",
+      "revision": "5f74973cbb64c8568780732c17f43eb269d63a0d",
+      "path": "/workspace/models/stable-diffusion-2-inpainting/text_encoder/pytorch_model.bin",
+      "bytes": 1361679905,
+      "sha256": "e9c787e9388134c1a25dc69934a51a32a2683b38b8a9b017e1f3a692b8ed6b98",
+      "hub_lfs_sha256": "e9c787e9388134c1a25dc69934a51a32a2683b38b8a9b017e1f3a692b8ed6b98"
+    },
+    {
+      "repo": "sd2-community/stable-diffusion-2-inpainting",
+      "revision": "5f74973cbb64c8568780732c17f43eb269d63a0d",
+      "path": "/workspace/models/stable-diffusion-2-inpainting/text_encoder/pytorch_model.fp16.bin",
+      "bytes": 680900852,
+      "sha256": "7bb11b1da63986aaaaefb5ef2100d34109c024ac640cacd9ed697150c1c57f01",
+      "hub_lfs_sha256": "7bb11b1da63986aaaaefb5ef2100d34109c024ac640cacd9ed697150c1c57f01"
+    },
+    {
+      "repo": "sd2-community/stable-diffusion-2-inpainting",
+      "revision": "5f74973cbb64c8568780732c17f43eb269d63a0d",
+      "path": "/workspace/models/stable-diffusion-2-inpainting/tokenizer/merges.txt",
+      "bytes": 524619,
+      "sha256": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+      "hub_lfs_sha256": null
+    },
+    {
+      "repo": "sd2-community/stable-diffusion-2-inpainting",
+      "revision": "5f74973cbb64c8568780732c17f43eb269d63a0d",
+      "path": "/workspace/models/stable-diffusion-2-inpainting/tokenizer/special_tokens_map.json",
+      "bytes": 460,
+      "sha256": "f118ab3a983206e4f32583448de6bd6aae4ee21869135cef1f5848a753cdaab6",
+      "hub_lfs_sha256": null
+    },
+    {
+      "repo": "sd2-community/stable-diffusion-2-inpainting",
+      "revision": "5f74973cbb64c8568780732c17f43eb269d63a0d",
+      "path": "/workspace/models/stable-diffusion-2-inpainting/tokenizer/tokenizer_config.json",
+      "bytes": 829,
+      "sha256": "5791be2e5ba26a0be4ac7d952f0daf382401394ab36886a8158fe52e39ea6226",
+      "hub_lfs_sha256": null
+    },
+    {
+      "repo": "sd2-community/stable-diffusion-2-inpainting",
+      "revision": "5f74973cbb64c8568780732c17f43eb269d63a0d",
+      "path": "/workspace/models/stable-diffusion-2-inpainting/tokenizer/vocab.json",
+      "bytes": 1059962,
+      "sha256": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349",
+      "hub_lfs_sha256": null
+    },
+    {
+      "repo": "sd2-community/stable-diffusion-2-inpainting",
+      "revision": "5f74973cbb64c8568780732c17f43eb269d63a0d",
+      "path": "/workspace/models/stable-diffusion-2-inpainting/unet/config.json",
+      "bytes": 914,
+      "sha256": "ec80d707d3b97c57457682dbc40f42e1fe5834c18e3f58bc207b76c5e2799560",
+      "hub_lfs_sha256": null
+    },
+    {
+      "repo": "sd2-community/stable-diffusion-2-inpainting",
+      "revision": "5f74973cbb64c8568780732c17f43eb269d63a0d",
+      "path": "/workspace/models/stable-diffusion-2-inpainting/unet/diffusion_pytorch_model.bin",
+      "bytes": 3463992293,
+      "sha256": "4f2f6cff77df1279d280950c6566ecbac4c3e822d17c25e5aef97ef6dde1bdb7",
+      "hub_lfs_sha256": "4f2f6cff77df1279d280950c6566ecbac4c3e822d17c25e5aef97ef6dde1bdb7"
+    },
+    {
+      "repo": "sd2-community/stable-diffusion-2-inpainting",
+      "revision": "5f74973cbb64c8568780732c17f43eb269d63a0d",
+      "path": "/workspace/models/stable-diffusion-2-inpainting/unet/diffusion_pytorch_model.fp16.bin",
+      "bytes": 1732135893,
+      "sha256": "0ce094ac97c0133928c2d5e598bfb1f719498b2d44a6521441de093ffd3be90b",
+      "hub_lfs_sha256": "0ce094ac97c0133928c2d5e598bfb1f719498b2d44a6521441de093ffd3be90b"
+    },
+    {
+      "repo": "sd2-community/stable-diffusion-2-inpainting",
+      "revision": "5f74973cbb64c8568780732c17f43eb269d63a0d",
+      "path": "/workspace/models/stable-diffusion-2-inpainting/unet/diffusion_pytorch_model.fp16.safetensors",
+      "bytes": 1731933536,
+      "sha256": "29a698f37775d5904a958c9cebed98184483dfb441729a8e5f98dd5b65df70c8",
+      "hub_lfs_sha256": "29a698f37775d5904a958c9cebed98184483dfb441729a8e5f98dd5b65df70c8"
+    },
+    {
+      "repo": "sd2-community/stable-diffusion-2-inpainting",
+      "revision": "5f74973cbb64c8568780732c17f43eb269d63a0d",
+      "path": "/workspace/models/stable-diffusion-2-inpainting/unet/diffusion_pytorch_model.safetensors",
+      "bytes": 3463784116,
+      "sha256": "9bcbb17f54b039f58bf78677fab8cd8a35dd686f6c9dd553e3646a8b0aaff41a",
+      "hub_lfs_sha256": "9bcbb17f54b039f58bf78677fab8cd8a35dd686f6c9dd553e3646a8b0aaff41a"
+    },
+    {
+      "repo": "sd2-community/stable-diffusion-2-inpainting",
+      "revision": "5f74973cbb64c8568780732c17f43eb269d63a0d",
+      "path": "/workspace/models/stable-diffusion-2-inpainting/vae/config.json",
+      "bytes": 616,
+      "sha256": "754a44e01ee811076bc6c0edfeb2afdd59fb5bcb64d3c8a6b0923e29d0fd304b",
+      "hub_lfs_sha256": null
+    },
+    {
+      "repo": "sd2-community/stable-diffusion-2-inpainting",
+      "revision": "5f74973cbb64c8568780732c17f43eb269d63a0d",
+      "path": "/workspace/models/stable-diffusion-2-inpainting/vae/diffusion_pytorch_model.bin",
+      "bytes": 334715313,
+      "sha256": "a4302e1efa25f3a47ceb7536bc335715ad9d1f203e90c2d25507600d74006e89",
+      "hub_lfs_sha256": "a4302e1efa25f3a47ceb7536bc335715ad9d1f203e90c2d25507600d74006e89"
+    },
+    {
+      "repo": "sd2-community/stable-diffusion-2-inpainting",
+      "revision": "5f74973cbb64c8568780732c17f43eb269d63a0d",
+      "path": "/workspace/models/stable-diffusion-2-inpainting/vae/diffusion_pytorch_model.fp16.bin",
+      "bytes": 167405651,
+      "sha256": "44915add42092106e70bffac475aae4283b5e8167a8a0c5f55ccc667ee4ebeb5",
+      "hub_lfs_sha256": "44915add42092106e70bffac475aae4283b5e8167a8a0c5f55ccc667ee4ebeb5"
+    },
+    {
+      "repo": "sd2-community/stable-diffusion-2-inpainting",
+      "revision": "5f74973cbb64c8568780732c17f43eb269d63a0d",
+      "path": "/workspace/models/stable-diffusion-2-inpainting/vae/diffusion_pytorch_model.fp16.safetensors",
+      "bytes": 167335342,
+      "sha256": "3e4c08995484ee61270175e9e7a072b66a6e4eeb5f0c266667fe1f45b90daf9a",
+      "hub_lfs_sha256": "3e4c08995484ee61270175e9e7a072b66a6e4eeb5f0c266667fe1f45b90daf9a"
+    },
+    {
+      "repo": "sd2-community/stable-diffusion-2-inpainting",
+      "revision": "5f74973cbb64c8568780732c17f43eb269d63a0d",
+      "path": "/workspace/models/stable-diffusion-2-inpainting/vae/diffusion_pytorch_model.safetensors",
+      "bytes": 334643276,
+      "sha256": "a1d993488569e928462932c8c38a0760b874d166399b14414135bd9c42df5815",
+      "hub_lfs_sha256": "a1d993488569e928462932c8c38a0760b874d166399b14414135bd9c42df5815"
+    },
+    {
+      "repo": "depth-anything/Depth-Anything-V2-Metric-Hypersim-Large",
+      "revision": "79720800638389a78b2defc92caa885104f69974",
+      "path": "/workspace/models/depth_anything_v2_metric_hypersim_vitl.pth",
+      "bytes": 1341401882,
+      "sha256": "6f82ff2bc543ac02ddff4aa31fa363676a8305dd3ccf04e80e2af115a044cb6d",
+      "hub_lfs_sha256": "6f82ff2bc543ac02ddff4aa31fa363676a8305dd3ccf04e80e2af115a044cb6d"
+    }
+  ],
+  "elapsed_seconds": 132.85914214607328
+}
