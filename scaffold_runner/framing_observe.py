@@ -1,4 +1,5 @@
 """Bounded read-only remote progress observer. Never launches or retries work."""
+import argparse
 import json
 from pathlib import Path
 import subprocess
@@ -26,9 +27,12 @@ print(json.dumps(report))
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--samples', type=int, choices=range(1, 7), default=6)
+    samples = parser.parse_args().samples
     out = Path(__file__).resolve().parent.parent.parent / 'download-observations.jsonl'
     previous = None
-    for i in range(6):
+    for i in range(samples):
         result = subprocess.run(['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=15',
                                  '-o', 'StrictHostKeyChecking=yes', 'pierce@140.113.214.34',
                                  'python3', '-'], input=REMOTE, text=True, capture_output=True, timeout=45)
@@ -40,12 +44,12 @@ def main():
         with out.open('a') as f:
             f.write(json.dumps(record) + '\n')
         summary = {k: v for k, v in record.items() if k not in ('setup_process', 'observed_epoch')}
-        if i == 0 or summary != previous or i == 5:
+        if i == 0 or summary != previous or i == samples - 1:
             print(json.dumps(dict(summary, observed_epoch=record['observed_epoch'])), flush=True)
         previous = summary
         if record['setup_exit'] is not None:
             return
-        if i < 5:
+        if i < samples - 1:
             time.sleep(45)
 
 
