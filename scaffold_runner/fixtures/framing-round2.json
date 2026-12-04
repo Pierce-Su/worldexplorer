@@ -1,0 +1,633 @@
+{
+  "schema": "worldexplorer-framing-round2/v1",
+  "task": "t_038ac89e",
+  "status": "prepared_not_executed_pending_PM_review",
+  "execution_authorized": false,
+  "execution_gate": "PM must review this exact prepared JSON/diff before t_e4315600 GPU execution; authoring completion is not approval.",
+  "selected_source_indices": [
+    3,
+    436,
+    215
+  ],
+  "selection_locked_before_new_generation": true,
+  "selection_rationale_zh_TW": "依 caption 空間意圖與本機參照選 0003/0436/0215；0200 被標 indoor 但 caption Urban Passageway、sunlight 不明確封閉，historical A 多露天黃牆巷道，故選明確室內的 0215。未看任何 round2 B、不以效果換 scene。0340 僅既有參照不重跑。",
+  "lineage": {
+    "sidecar": "/home/pierce/Documents/research/E3DQA/worldexplorer-results/provenance/inputs/worldexplorer_photorealistic70_four_directions.v1.json",
+    "sidecar_sha256": "9430487a831c93e7ffe14d14175b3c26f6373602ed771017a56897a29e1d6bd6",
+    "metadata": "/home/pierce/Documents/research/E3DQA/fantasyworld-results/deliverables/2026-10-21_0000_experiment-highlight-pack/full-backup/remote-project/curated_set/metadata.json",
+    "metadata_sha256": "9fb991ad7208445d59ceb7e540189345f401a06704737e633727bf1169a410b0",
+    "original_suffix": ", with the horizon line centered, shot from an eye-level, straight-on camera, with no tilt",
+    "seed_derivation_source": "/home/pierce/Documents/research/E3DQA/worldexplorer-results/provenance/code/scaffold_runner/scaffold/core.py",
+    "seed_derivation_source_sha256": "d62e29cb3296534ad3c2dbc069d98795eef2adc35661b60da04503dce333ead1",
+    "seed_formula": "int(sha256(json.dumps([0, source_index, \"four\"], sort_keys=True, separators=(\",\", \":\")).encode()).hexdigest()[:15], 16)",
+    "upstream_commit": "e661fcc71fb6cf087bcd9cc676345e30e11aa6b2",
+    "runtime_code_identity": "e2f4ebf9514a75a878bfe574135c56d408f9ff8d3b0a5e83c92ebe305dd9e7bb"
+  },
+  "fixed": {
+    "model_id": "black-forest-labs/FLUX.1-dev",
+    "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+    "model_file_sha256": {
+      ".gitattributes": "748878225682b19c0d6b285019440f8881aa1bf89d66941660f12d6e938184db",
+      "LICENSE.md": "6f7b3d94ddd94380a4dc2d1211ed57883d320dea96f4393b34d4a454041029e1",
+      "README.md": "b6c31667f921e2c43d7a7c69e9667468aab8c8b2ce54ce25d52605043c7bc7f3",
+      "ae.safetensors": "afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38",
+      "dev_grid.jpg": "37a587d0ff3d9dda0d8ab59d65342c0242ffb909573d8d998d599e3401d3d7e9",
+      "flux1-dev.safetensors": "4610115bb0c89560703c892c59ac2742fa821e60ef5871b33493ba544683abd7",
+      "model_index.json": "24946df21ff25e210486b5f6b14208983a90c9c73f8d48cfa724c0e4e03f7201",
+      "scheduler/scheduler_config.json": "63b6d2fa93579e383a308009bfd5ae12e61f8950017dd749302f8d54bb3520b6",
+      "text_encoder/config.json": "d79d5c8c6ce85112a923d621a5412886ddbbb0636210fc0f72f450582e675542",
+      "text_encoder/model.safetensors": "893d67a23f4693ed42cdab4cbad7fe3e727cf59609c40da28a46b5470f9ed082",
+      "text_encoder_2/config.json": "9001e5a8ae0571a362f806b87b6105dd1a15c33dca237b606d2561164109beeb",
+      "text_encoder_2/model-00001-of-00002.safetensors": "ec87bffd1923e8b2774a6d240c922a41f6143081d52cf83b8fe39e9d838c893e",
+      "text_encoder_2/model-00002-of-00002.safetensors": "a5640855b301fcdbceddfa90ae8066cd9414aff020552a201a255ecf2059da00",
+      "text_encoder_2/model.safetensors.index.json": "3bacec0f0cf392399d4a385908f67dd73df99c9e9cfee669f148858ba9fbdb0a",
+      "tokenizer/merges.txt": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+      "tokenizer/special_tokens_map.json": "2cdb3b8331a60c92fc1e55a13e9fd61fd2293c5a51275fdcccd62b780052530e",
+      "tokenizer/tokenizer_config.json": "6bdcee9ccce2a16ca2b4c0c5ed00b42c50ea225f4472a8c4c1e963a2902c2881",
+      "tokenizer/vocab.json": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349",
+      "tokenizer_2/special_tokens_map.json": "7a1985a994c41886db38c719d2a3d2f40606663cc19d7c5d6a85d349320e06d2",
+      "tokenizer_2/spiece.model": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+      "tokenizer_2/tokenizer.json": "f5dfec163765e18e270537fe896c49f5fad74db1525641d9b255a3008b999596",
+      "tokenizer_2/tokenizer_config.json": "1a3d2db64215ed77854dd4208aac5f8361c1b5471cabd19c0ef1472d1a895eb0",
+      "transformer/config.json": "4f601e115ed85ab891646f03d17dca39d61278eca4b618e8c642cad71495fee8",
+      "transformer/diffusion_pytorch_model-00001-of-00003.safetensors": "d86a3038eacaa720682cb9b1da3c49fecf8a3ded605af4def6061eaa18903eb8",
+      "transformer/diffusion_pytorch_model-00002-of-00003.safetensors": "5e830704a83aa938dfaf23da308100a1c44b83fa084283abf1d163ea727e5f7a",
+      "transformer/diffusion_pytorch_model-00003-of-00003.safetensors": "0d9c7c663217d1c3d44a6deed4e1cf1ac09fbc2c4137c47de1e3d74c959833de",
+      "transformer/diffusion_pytorch_model.safetensors.index.json": "780ee2abafdd8abcb64d97be0154f1481f51e3cce1899fbad98723e4fb6c15e0",
+      "vae/config.json": "ad6f0acb584ceb3d136d1e32b684dec65db24bffe9223df2bac0b45539d4e6b5",
+      "vae/diffusion_pytorch_model.safetensors": "f5b59a26851551b67ae1fe58d32e76486e1e812def4696a4bea97f16604d40a3"
+    },
+    "versions": {
+      "torch": "2.8.0+cu128",
+      "diffusers": "0.35.1",
+      "transformers": "4.56.2",
+      "accelerate": "1.10.1",
+      "numpy": "1.26.4",
+      "open3d": "0.19.0",
+      "pytorch3d": "0.7.8",
+      "opencv-python": "4.11.0.86",
+      "scipy": "1.15.3",
+      "Pillow": "11.3.0",
+      "torchvision": "0.23.0+cu128",
+      "safetensors": "0.6.2",
+      "huggingface-hub": "0.35.3",
+      "plotly": "6.3.0"
+    },
+    "python": "3.10.22 (main, Oct  9 2026, 15:21:30) [Clang 22.1.3 ]",
+    "parameters": {
+      "height": 576,
+      "width": 576,
+      "num_inference_steps": 100,
+      "guidance_scale": 3.5,
+      "max_sequence_length": 512,
+      "num_images_per_prompt": 1
+    },
+    "base_seed": 0,
+    "generator_device": "cpu",
+    "generator_reset": "New CPU Generator.manual_seed(scene.actual_four_seed) before EACH direction in EACH arm; eight initial-noise hashes must match within each scene, not across scenes.",
+    "dtype": "bfloat16",
+    "cpu_offload": true,
+    "attention_slicing": "max",
+    "negative_prompt": null,
+    "negative_prompt_2": null,
+    "true_cfg_scale": 1.0,
+    "prompt_2": null,
+    "latents": null,
+    "output_type": "pil",
+    "conditioning": "text only; no image, depth or other view conditioning",
+    "vae_tiling": "No call in original backend; observed runtime state not separately logged. Do not silently toggle.",
+    "versions_policy": "Same-machine A/B under the already approved 5090 runtime; record actual versions (historical versions above are reference, not a claim of current installation).",
+    "initial_noise": "Execution must hash actual initial noise for all 24 calls. Historical RNG-state hashes bind seeds only; original standalone latent bytes were NOT saved."
+  },
+  "scope": {
+    "scene_count": 3,
+    "arms": [
+      "A",
+      "B"
+    ],
+    "view_order": [
+      "north",
+      "west",
+      "south",
+      "east"
+    ],
+    "positions": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "images_per_scene": 8,
+    "new_image_count": 24,
+    "retain": "all 24; no selection",
+    "reroll": false,
+    "odd": false,
+    "depth": false,
+    "expansion": false,
+    "scene_replacement": false,
+    "original_0340_rerun": false,
+    "suffix_policy": "ALL A/B strings are complete EFFECTIVE prompts. Direct FLUX invocation only: append NOTHING. Do not pass through upstream custom suffix wrapper.",
+    "only_text_conditioning": true,
+    "same_machine_AB": true
+  },
+  "interpretation_zh_TW": "適配 caption 的 framing bundle，不是單字因果。四張獨立 text-only generation 不證明同一 3D 空間；不以 convex 或刪除所有 corridor 為目標。中央 free-space、orbit/figure-eight 或路徑可行須後續 3D 驗證。",
+  "scenes": [
+    {
+      "source_index": 3,
+      "role": "compact_enclosed_room",
+      "caption_clues_zh_TW": "Cozy Kitchen Corner、window、countertop、fresh oranges、rustic decor。compact 封閉包絡是既有 sidecar 補設，非 caption 明文；原圖支持緊湊轉角，不是四向 GT。",
+      "may_change_zh_TW": [
+        "固定點定位詞、側向檯面的斜看措辭、straight-on"
+      ],
+      "must_preserve_zh_TW": [
+        "北窗與橘子檯面、西側檯面 return、南側既有內牆、東短 return wall 與左窗角",
+        "原光線/材質/物件；不新增家電、桌子或填空地"
+      ],
+      "historical_observation_zh_TW": "N 是窗/水槽與橘子正視；W/S/E 皆近似 galley 長軸，出現多個窗、家電，與原 S 內牆、E 短牆語義偏離。",
+      "expected_observable_zh_TW": "測 W/E 是否由 galley 軸向變有限側面/檯面角；S 是否更接近既有內牆。允許窄廚房與小面積空地；不是要求開闊或凸形。",
+      "source_caption_key": "samples[index=3].photorealistic.prompt",
+      "original_caption": "In the Cozy Kitchen Corner, natural light streams through the window, illuminating the countertop adorned with fresh oranges and rustic decor.",
+      "original_path": "static/photorealistic/indoor/dining_spaces/003.jpg",
+      "source_camera_path": [
+        "move_right"
+      ],
+      "generated_scene_identity": "the Cozy Kitchen Corner",
+      "original_shared_layout": {
+        "observer_position": "the open center of the kitchen corner",
+        "prompt_viewpoint": "the open kitchen floor",
+        "spatial_plan": "The window and orange-topped countertop are north; the countertop turns west; the open floor and return wall are south and east.",
+        "scene_continuity": "Natural window light illuminates fresh oranges, rustic decoration, and understated kitchen surfaces",
+        "prompt_visual_conditions": "Natural window light and rustic kitchen finishes remain consistent.",
+        "orientation": "Local north anchors the main caption composition. Rotate at this fixed point N-W-S-E-N; no translation or geographic registration is asserted."
+      },
+      "original_added_assumptions": [
+        "A compact room envelope and a western countertop return; no additional appliances specified.",
+        "All local directions, unseen-side geometry, spatial distribution, and any lighting or finishes not explicit in original_caption are synthetic assumptions described by shared_layout and prompts, not observations."
+      ],
+      "source_manifest": "/home/pierce/Documents/research/E3DQA/worldexplorer-results/WorldExplorer/photorealistic/index_0003/stage_1_scaffold/manifest.json",
+      "source_manifest_sha256": "dfa3a7397b8953bff0c9b64ec18b8e54bbe20ff729d445e7bdf974bc0d9eb5b4",
+      "actual_four_seed": 594828327653148549,
+      "seed_derivation_sha256": "8414136641b07859190bb898931a3d2492eeaae202e70767a84398eae02ba214",
+      "historical_generator_state_sha256_before": "5381d033579cb00052169a47536a1f2cf1c16d40ddbcdda4ac69cd11816fbf46",
+      "arms": [
+        {
+          "direction": "north",
+          "position": 0,
+          "seed": 594828327653148549,
+          "generator_state_sha256_before": "5381d033579cb00052169a47536a1f2cf1c16d40ddbcdda4ac69cd11816fbf46",
+          "A_effective_prompt": "Photorealistic north-facing view of the Cozy Kitchen Corner, from the open kitchen floor. The window lights the countertop directly below it, where fresh oranges sit among rustic decorative objects; the kitchen corner remains compact and cozy. Natural window light and rustic kitchen finishes remain consistent., with the horizon line centered, shot from an eye-level, straight-on camera, with no tilt",
+          "B_effective_prompt": "Photorealistic north-facing view of the Cozy Kitchen Corner, from the same position within the compact kitchen. The window lights the countertop directly below it, where fresh oranges sit among rustic decorative objects; the kitchen corner remains compact and cozy. Natural window light and rustic kitchen finishes remain consistent., with the horizon line centered, shot from an eye-level camera, with no tilt",
+          "A_prompt_sha256": "ae24998e9f7fba1bc5dbaac47b49aaacf446e1ea0a9b59ff8ecb124a042edf5a",
+          "B_prompt_sha256": "9abd3c7ca53a1e30f85103c91febbc57b2be10f80793e1847b25419b7bfcc102",
+          "changes": [
+            {
+              "old": "from the open kitchen floor",
+              "new": "from the same position within the compact kitchen",
+              "reason_zh_TW": "同一緊湊廚房內固定點，不以 open 誘導拉大空間。"
+            },
+            {
+              "old": "eye-level, straight-on camera",
+              "new": "eye-level camera",
+              "reason_zh_TW": "解除 canonical frontal 構圖；保留水平、eye-level、horizon centered/no tilt。"
+            }
+          ],
+          "A_reference": {
+            "original": "/home/pierce/Documents/research/E3DQA/worldexplorer-results/WorldExplorer/photorealistic/index_0003/stage_1_scaffold/four/000.png",
+            "copy": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/round2/references/index_0003/000.png",
+            "sha256": "abe82e15a147602fb968f1d8cecf2016fb39242233b2790ea9ccd03448edd2d2"
+          }
+        },
+        {
+          "direction": "west",
+          "position": 2,
+          "seed": 594828327653148549,
+          "generator_state_sha256_before": "5381d033579cb00052169a47536a1f2cf1c16d40ddbcdda4ac69cd11816fbf46",
+          "A_effective_prompt": "Photorealistic west-facing view of the Cozy Kitchen Corner, from the open kitchen floor. The same countertop turns along the western wall, showing its working surface and rustic finish in light falling from the window at the right. Natural window light and rustic kitchen finishes remain consistent., with the horizon line centered, shot from an eye-level, straight-on camera, with no tilt",
+          "B_effective_prompt": "Photorealistic west-facing view of the Cozy Kitchen Corner, from the same position within the compact kitchen. The same countertop turns along the western wall, showing its working surface and rustic finish obliquely in light falling from the window at the right. Natural window light and rustic kitchen finishes remain consistent., with the horizon line centered, shot from an eye-level camera, with no tilt",
+          "A_prompt_sha256": "ce2879818bcc08d416d895d8bbfcb90cd5ed891cf4c55cee3513b25964b597d6",
+          "B_prompt_sha256": "b4fbebbb4b1928702945ec7336ed8520f34a1842306b3adec88c0c465ee2c718",
+          "changes": [
+            {
+              "old": "from the open kitchen floor",
+              "new": "from the same position within the compact kitchen",
+              "reason_zh_TW": "同一緊湊廚房內固定點，不以 open 誘導拉大空間。"
+            },
+            {
+              "old": "showing its working surface and rustic finish",
+              "new": "showing its working surface and rustic finish obliquely",
+              "reason_zh_TW": "保留西側檯面與右方窗光，測斜向側面而非新 galley 正視軸。"
+            },
+            {
+              "old": "eye-level, straight-on camera",
+              "new": "eye-level camera",
+              "reason_zh_TW": "解除 canonical frontal 構圖；保留水平、eye-level、horizon centered/no tilt。"
+            }
+          ],
+          "A_reference": {
+            "original": "/home/pierce/Documents/research/E3DQA/worldexplorer-results/WorldExplorer/photorealistic/index_0003/stage_1_scaffold/four/002.png",
+            "copy": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/round2/references/index_0003/002.png",
+            "sha256": "c24519d160d0fe40638038b4d9e7694ba39ae45fed547750e71ef1ab7631e505"
+          }
+        },
+        {
+          "direction": "south",
+          "position": 4,
+          "seed": 594828327653148549,
+          "generator_state_sha256_before": "5381d033579cb00052169a47536a1f2cf1c16d40ddbcdda4ac69cd11816fbf46",
+          "A_effective_prompt": "Photorealistic south-facing view of the Cozy Kitchen Corner, from the open kitchen floor. The clear kitchen floor meets a simple interior wall opposite the window; reflected daylight gives this quieter side a soft, even glow. Natural window light and rustic kitchen finishes remain consistent., with the horizon line centered, shot from an eye-level, straight-on camera, with no tilt",
+          "B_effective_prompt": "Photorealistic south-facing view of the Cozy Kitchen Corner, from the same position within the compact kitchen. The clear kitchen floor meets a simple interior wall opposite the window; reflected daylight gives this quieter side a soft, even glow. Natural window light and rustic kitchen finishes remain consistent., with the horizon line centered, shot from an eye-level camera, with no tilt",
+          "A_prompt_sha256": "7c4c45fb4f3643326e4f738141daca362eac9f292bf72f29b33ffc13dc59bec8",
+          "B_prompt_sha256": "8d1ee553de46d4b0b00e0ce3a05694421ab1f42f32f9be968b560c5ee7c07bd7",
+          "changes": [
+            {
+              "old": "from the open kitchen floor",
+              "new": "from the same position within the compact kitchen",
+              "reason_zh_TW": "同一緊湊廚房內固定點，不以 open 誘導拉大空間。"
+            },
+            {
+              "old": "eye-level, straight-on camera",
+              "new": "eye-level camera",
+              "reason_zh_TW": "解除 canonical frontal 構圖；保留水平、eye-level、horizon centered/no tilt。"
+            }
+          ],
+          "A_reference": {
+            "original": "/home/pierce/Documents/research/E3DQA/worldexplorer-results/WorldExplorer/photorealistic/index_0003/stage_1_scaffold/four/004.png",
+            "copy": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/round2/references/index_0003/004.png",
+            "sha256": "2e1cfa291a187df469b2c28817c78cf640c087be6b589d75af01313942c70499"
+          }
+        },
+        {
+          "direction": "east",
+          "position": 6,
+          "seed": 594828327653148549,
+          "generator_state_sha256_before": "5381d033579cb00052169a47536a1f2cf1c16d40ddbcdda4ac69cd11816fbf46",
+          "A_effective_prompt": "Photorealistic east-facing view of the Cozy Kitchen Corner, from the open kitchen floor. The short return wall meets the window wall at the left, with the edge of the orange-bearing countertop visible toward that corner. Natural window light and rustic kitchen finishes remain consistent., with the horizon line centered, shot from an eye-level, straight-on camera, with no tilt",
+          "B_effective_prompt": "Photorealistic east-facing view of the Cozy Kitchen Corner, from the same position within the compact kitchen. The short return wall meets the window wall at the left, with the edge of the orange-bearing countertop seen obliquely toward that corner. Natural window light and rustic kitchen finishes remain consistent., with the horizon line centered, shot from an eye-level camera, with no tilt",
+          "A_prompt_sha256": "4f0b30775d97932f0f1ed72352217f4c1ff7c065436f57386ce8b01c518d208f",
+          "B_prompt_sha256": "ed40292c927f8c796d7114c732a31075c9710cb5c4b0b64a33f8ed7f57683bfa",
+          "changes": [
+            {
+              "old": "from the open kitchen floor",
+              "new": "from the same position within the compact kitchen",
+              "reason_zh_TW": "同一緊湊廚房內固定點，不以 open 誘導拉大空間。"
+            },
+            {
+              "old": "with the edge of the orange-bearing countertop visible toward that corner",
+              "new": "with the edge of the orange-bearing countertop seen obliquely toward that corner",
+              "reason_zh_TW": "保留左側窗牆交角與橘子檯面邊緣，不把東側改成新走廊。"
+            },
+            {
+              "old": "eye-level, straight-on camera",
+              "new": "eye-level camera",
+              "reason_zh_TW": "解除 canonical frontal 構圖；保留水平、eye-level、horizon centered/no tilt。"
+            }
+          ],
+          "A_reference": {
+            "original": "/home/pierce/Documents/research/E3DQA/worldexplorer-results/WorldExplorer/photorealistic/index_0003/stage_1_scaffold/four/006.png",
+            "copy": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/round2/references/index_0003/006.png",
+            "sha256": "fd602e2d3140bea4d2739251164de1d7aab7346cd9d0bf0d15b8e06eb39a7e49"
+          }
+        }
+      ],
+      "caption_source_image": {
+        "original": "/home/pierce/Documents/research/E3DQA/fantasyworld-results/deliverables/2026-10-21_0000_experiment-highlight-pack/full-backup/remote-project/curated_set/photorealistic/0003.jpg",
+        "copy": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/round2/references/index_0003/caption-source.jpg",
+        "sha256": "4af4125d640c387017275b4ef0cd0756326dd0640d51588dbf4d7b6cb479b920",
+        "purpose": "caption context only, not image conditioning or multiview ground truth"
+      }
+    },
+    {
+      "source_index": 436,
+      "role": "furnished_shared_room",
+      "caption_clues_zh_TW": "Office Lounge、large windows、white sofa、lush indoor plants、serene/inviting。支援可共享的有家具空間；不等於巨型空廳。",
+      "may_change_zh_TW": [
+        "固定點定位、北沙發/西窗方向錨定、returning 構圖詞、straight-on"
+      ],
+      "must_preserve_zh_TW": [
+        "北側白沙發、西大窗、東/西北植物、南側原 interior edge",
+        "不新增家具遮地、不把南東強換實牆；不搬窗、不改沙發色"
+      ],
+      "historical_observation_zh_TW": "N 白沙發正視且窗在其後；W/S 仍有整套座椅/茶几與大背景窗；E 沙發/植物/窗。地面看似寬，但家具、窗與天花不一致。",
+      "expected_observable_zh_TW": "測每向是否維持各自角色與較連續 lounge 前景，而非四張獨立主視圖；即使空地更寬，若窗位/沙發/尺度漂移也不算改善。",
+      "source_caption_key": "samples[index=436].photorealistic.prompt",
+      "original_caption": "In the Modern Office Lounge, sunlight streams through large windows, illuminating a white sofa and lush indoor plants, creating a serene and inviting atmosphere.",
+      "original_path": "static/photorealistic/indoor/workspaces/036.jpg",
+      "source_camera_path": [
+        "orbit_left"
+      ],
+      "generated_scene_identity": "the serene Modern Office Lounge",
+      "original_shared_layout": {
+        "observer_position": "the open lounge floor south of the white sofa",
+        "prompt_viewpoint": "the open lounge floor",
+        "spatial_plan": "The white sofa lies north, windows west, plants northwest and east, with a quiet interior edge south.",
+        "scene_continuity": "Sunlight from large windows falls on a white sofa and lush indoor plants, sustaining a serene, inviting office lounge",
+        "prompt_visual_conditions": "Natural sunlight and quiet modern finishes preserve a serene office lounge.",
+        "orientation": "Local north anchors the main caption composition. Rotate at this fixed point N-W-S-E-N; no translation or geographic registration is asserted."
+      },
+      "original_added_assumptions": [
+        "Sofa-window orientation and distribution of the caption's plants inferred; no extra lounge furniture specified.",
+        "All local directions, unseen-side geometry, spatial distribution, and any lighting or finishes not explicit in original_caption are synthetic assumptions described by shared_layout and prompts, not observations."
+      ],
+      "source_manifest": "/home/pierce/Documents/research/E3DQA/worldexplorer-results/WorldExplorer/photorealistic/index_0436/stage_1_scaffold/manifest.json",
+      "source_manifest_sha256": "afbd538a4955870db996c01a0b71df5f8ae83d0784fae08c2ca645adb40bd13e",
+      "actual_four_seed": 175688654391477333,
+      "seed_derivation_sha256": "2702be67c120455f7e354134eaee9eea943d643cba596b00c768907e4d9d1298",
+      "historical_generator_state_sha256_before": "0169bd64585f0fc53267d3e1f5a8889c9b324cf7dc7fff5a4a9528f1f0a6af06",
+      "arms": [
+        {
+          "direction": "north",
+          "position": 0,
+          "seed": 175688654391477333,
+          "generator_state_sha256_before": "0169bd64585f0fc53267d3e1f5a8889c9b324cf7dc7fff5a4a9528f1f0a6af06",
+          "A_effective_prompt": "Photorealistic north-facing view of the serene Modern Office Lounge, from the open lounge floor. The white sofa faces the open lounge floor, lush indoor plants standing nearby in sunlight streaming from the large western windows. Natural sunlight and quiet modern finishes preserve a serene office lounge., with the horizon line centered, shot from an eye-level, straight-on camera, with no tilt",
+          "B_effective_prompt": "Photorealistic north-facing view of the serene Modern Office Lounge, from the same position on the lounge floor. The white sofa faces this position from the northern side of the lounge, lush indoor plants standing nearby in sunlight streaming from the large western windows. Natural sunlight and quiet modern finishes preserve a serene office lounge., with the horizon line centered, shot from an eye-level camera, with no tilt",
+          "A_prompt_sha256": "527a75273e32b77ba8bd0d5bf8c4700320605f0e8258a22bb39e44e328546235",
+          "B_prompt_sha256": "1fe9598dc3a0551b9f252581d8e59371a7b31be911f8c8503faea128a5990958",
+          "changes": [
+            {
+              "old": "from the open lounge floor",
+              "new": "from the same position on the lounge floor",
+              "reason_zh_TW": "同一有家具的 lounge 固定點；不指定大廳、不擴尺度。"
+            },
+            {
+              "old": "The white sofa faces the open lounge floor",
+              "new": "The white sofa faces this position from the northern side of the lounge",
+              "reason_zh_TW": "保留沙發朝向觀者與北側配置，避免每向重建主視角。"
+            },
+            {
+              "old": "eye-level, straight-on camera",
+              "new": "eye-level camera",
+              "reason_zh_TW": "解除 canonical frontal 構圖；保留水平、eye-level、horizon centered/no tilt。"
+            }
+          ],
+          "A_reference": {
+            "original": "/home/pierce/Documents/research/E3DQA/worldexplorer-results/WorldExplorer/photorealistic/index_0436/stage_1_scaffold/four/000.png",
+            "copy": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/round2/references/index_0436/000.png",
+            "sha256": "24414518c1c7259230731158df7335400836a11c163666731a5e90cee28b5b8b"
+          }
+        },
+        {
+          "direction": "west",
+          "position": 2,
+          "seed": 175688654391477333,
+          "generator_state_sha256_before": "0169bd64585f0fc53267d3e1f5a8889c9b324cf7dc7fff5a4a9528f1f0a6af06",
+          "A_effective_prompt": "Photorealistic west-facing view of the serene Modern Office Lounge, from the open lounge floor. Large lounge windows admit broad sunlight, with the plant-side corner toward the right and the light extending across the white-sofa area. Natural sunlight and quiet modern finishes preserve a serene office lounge., with the horizon line centered, shot from an eye-level, straight-on camera, with no tilt",
+          "B_effective_prompt": "Photorealistic west-facing view of the serene Modern Office Lounge, from the same position on the lounge floor. The large western lounge windows admit broad sunlight, with the plant-side corner toward the right and the light extending across the white-sofa area. Natural sunlight and quiet modern finishes preserve a serene office lounge., with the horizon line centered, shot from an eye-level camera, with no tilt",
+          "A_prompt_sha256": "4591e7119d353b0c827eb43d4ecbef3b6f0ed2b699b6f69fe76e8fd5d2ba65c7",
+          "B_prompt_sha256": "d9cec1a0465e04412aef6c3322ad9e3a5f202c09267fd54378e8666e7a772c04",
+          "changes": [
+            {
+              "old": "from the open lounge floor",
+              "new": "from the same position on the lounge floor",
+              "reason_zh_TW": "同一有家具的 lounge 固定點；不指定大廳、不擴尺度。"
+            },
+            {
+              "old": "Large lounge windows",
+              "new": "The large western lounge windows",
+              "reason_zh_TW": "固定原西窗而非各向再造背景窗。"
+            },
+            {
+              "old": "eye-level, straight-on camera",
+              "new": "eye-level camera",
+              "reason_zh_TW": "解除 canonical frontal 構圖；保留水平、eye-level、horizon centered/no tilt。"
+            }
+          ],
+          "A_reference": {
+            "original": "/home/pierce/Documents/research/E3DQA/worldexplorer-results/WorldExplorer/photorealistic/index_0436/stage_1_scaffold/four/002.png",
+            "copy": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/round2/references/index_0436/002.png",
+            "sha256": "9ef0f96b33893223030de4334227bfe8434b0c03faa0030d1d05f341fcb0f9ec"
+          }
+        },
+        {
+          "direction": "south",
+          "position": 4,
+          "seed": 175688654391477333,
+          "generator_state_sha256_before": "0169bd64585f0fc53267d3e1f5a8889c9b324cf7dc7fff5a4a9528f1f0a6af06",
+          "A_effective_prompt": "Photorealistic south-facing view of the serene Modern Office Lounge, from the open lounge floor. The southern interior edge and open floor receive soft reflected sunlight, preserving the same calm office lounge behind the seating view. Natural sunlight and quiet modern finishes preserve a serene office lounge., with the horizon line centered, shot from an eye-level, straight-on camera, with no tilt",
+          "B_effective_prompt": "Photorealistic south-facing view of the serene Modern Office Lounge, from the same position on the lounge floor. The southern interior edge and open floor receive soft reflected sunlight, preserving the same calm office lounge behind the seating view. Natural sunlight and quiet modern finishes preserve a serene office lounge., with the horizon line centered, shot from an eye-level camera, with no tilt",
+          "A_prompt_sha256": "53f8e7e04d1fa31043e55eb6236de300afaae7e337c19ace9e6aa5507cc304a7",
+          "B_prompt_sha256": "ac11e4a77c8cfed064e03b0117f5453f0617362ab8cb2d3cb1f0bc082793e484",
+          "changes": [
+            {
+              "old": "from the open lounge floor",
+              "new": "from the same position on the lounge floor",
+              "reason_zh_TW": "同一有家具的 lounge 固定點；不指定大廳、不擴尺度。"
+            },
+            {
+              "old": "eye-level, straight-on camera",
+              "new": "eye-level camera",
+              "reason_zh_TW": "解除 canonical frontal 構圖；保留水平、eye-level、horizon centered/no tilt。"
+            }
+          ],
+          "A_reference": {
+            "original": "/home/pierce/Documents/research/E3DQA/worldexplorer-results/WorldExplorer/photorealistic/index_0436/stage_1_scaffold/four/004.png",
+            "copy": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/round2/references/index_0436/004.png",
+            "sha256": "de11e8e3412b059c1d8fde732c2b69631a8c4deb2ce6b196f5df02dc4c06b46a"
+          }
+        },
+        {
+          "direction": "east",
+          "position": 6,
+          "seed": 175688654391477333,
+          "generator_state_sha256_before": "0169bd64585f0fc53267d3e1f5a8889c9b324cf7dc7fff5a4a9528f1f0a6af06",
+          "A_effective_prompt": "Photorealistic east-facing view of the serene Modern Office Lounge, from the open lounge floor. Lush indoor plants cluster along the eastern lounge boundary, their leaves catching light from the opposite windows as the sofa-side corner returns at the left. Natural sunlight and quiet modern finishes preserve a serene office lounge., with the horizon line centered, shot from an eye-level, straight-on camera, with no tilt",
+          "B_effective_prompt": "Photorealistic east-facing view of the serene Modern Office Lounge, from the same position on the lounge floor. Lush indoor plants cluster along the eastern lounge boundary, their leaves catching light from the opposite windows with the sofa-side corner visible at the left. Natural sunlight and quiet modern finishes preserve a serene office lounge., with the horizon line centered, shot from an eye-level camera, with no tilt",
+          "A_prompt_sha256": "12b4364742cc89a67499de299e84d9dc43eddad05aaec4fd4777bda84689bd61",
+          "B_prompt_sha256": "8f136b122607744903fdb2359adc9a073b257acea5373fb343fb818491a83859",
+          "changes": [
+            {
+              "old": "from the open lounge floor",
+              "new": "from the same position on the lounge floor",
+              "reason_zh_TW": "同一有家具的 lounge 固定點；不指定大廳、不擴尺度。"
+            },
+            {
+              "old": "as the sofa-side corner returns at the left",
+              "new": "with the sofa-side corner visible at the left",
+              "reason_zh_TW": "保留左側沙發角，不用 returns 誘導延伸軸。"
+            },
+            {
+              "old": "eye-level, straight-on camera",
+              "new": "eye-level camera",
+              "reason_zh_TW": "解除 canonical frontal 構圖；保留水平、eye-level、horizon centered/no tilt。"
+            }
+          ],
+          "A_reference": {
+            "original": "/home/pierce/Documents/research/E3DQA/worldexplorer-results/WorldExplorer/photorealistic/index_0436/stage_1_scaffold/four/006.png",
+            "copy": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/round2/references/index_0436/006.png",
+            "sha256": "e73b0016af9eb9ab235fed6981539baacceea708e70087b57f4b5e0d280dad47"
+          }
+        }
+      ],
+      "caption_source_image": {
+        "original": "/home/pierce/Documents/research/E3DQA/fantasyworld-results/deliverables/2026-10-21_0000_experiment-highlight-pack/full-backup/remote-project/curated_set/photorealistic/0436.jpg",
+        "copy": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/round2/references/index_0436/caption-source.jpg",
+        "sha256": "098ed7899635ba03232a3796ecb7ebcfe28a7ab2a0fc65e671bd9c5cc4ec6054",
+        "purpose": "caption context only, not image conditioning or multiview ground truth"
+      }
+    },
+    {
+      "source_index": 215,
+      "role": "legitimate_long_axis_corridor",
+      "caption_clues_zh_TW": "Modern Office Corridor、sleek glass partitions、minimalist floor lamp、elegant/spacious。caption 明確長廊，原圖有頂與玻璃側隔間。",
+      "may_change_zh_TW": [
+        "固定中點同一性、W/E across-versus-along 構圖、straight-on"
+      ],
+      "must_preserve_zh_TW": [
+        "N/S 既有長軸、通道空地、玻璃隔間（非實牆）、東北唯一 floor lamp 的左/右相對關係",
+        "不增加支廊、不取消合理走廊；不擴寫玻璃後房間"
+      ],
+      "historical_observation_zh_TW": "四向均玻璃長廊正視消失點，W/E 未成隔間側看；燈在四張都不明顯。",
+      "expected_observable_zh_TW": "N/S 應仍為合理長廊；W/E 預期隔間面/反射更主導而非第三/第四長軸。記燈是否仍缺失；不能為救燈而另加物件或 reroll。",
+      "source_caption_key": "samples[index=215].photorealistic.prompt",
+      "original_caption": "In the Modern Office Corridor, sleek glass partitions and a minimalist floor lamp create an elegant and spacious atmosphere.",
+      "original_path": "static/photorealistic/indoor/passageways/015.jpg",
+      "source_camera_path": [
+        "pan_right"
+      ],
+      "generated_scene_identity": "the Modern Office Corridor",
+      "original_shared_layout": {
+        "observer_position": "the midpoint of the office corridor",
+        "prompt_viewpoint": "the midpoint of the office corridor",
+        "spatial_plan": "The corridor runs north-south between glass partitions; one floor lamp stands in the northern section on the east side.",
+        "scene_continuity": "Sleek glass partitions, a minimalist floor lamp, and restrained diffuse lighting preserve an elegant, spacious atmosphere",
+        "prompt_visual_conditions": "Diffuse light and sleek glass finishes maintain an elegant, spacious atmosphere.",
+        "orientation": "Local north anchors the main caption composition. Rotate at this fixed point N-W-S-E-N; no translation or geographic registration is asserted."
+      },
+      "original_added_assumptions": [
+        "One lamp, straight corridor axis, and diffuse lighting inferred; rooms beyond the glass remain visually unspecified.",
+        "All local directions, unseen-side geometry, spatial distribution, and any lighting or finishes not explicit in original_caption are synthetic assumptions described by shared_layout and prompts, not observations."
+      ],
+      "source_manifest": "/home/pierce/Documents/research/E3DQA/worldexplorer-results/WorldExplorer/photorealistic/index_0215/stage_1_scaffold/manifest.json",
+      "source_manifest_sha256": "4bfc826fe8a12b93475f36d3283027b366860a0c191eaf5295da8d7b08016cbb",
+      "actual_four_seed": 8327750964328415,
+      "seed_derivation_sha256": "01d960b9e01b7dffc7cbeb31f6e2b0dc63f51626a8fac481ee96a99f6cd725a5",
+      "historical_generator_state_sha256_before": "8b34cb6c97cdb2fcc74f032843191726fef74df6b345f09aed194808bb74f902",
+      "arms": [
+        {
+          "direction": "north",
+          "position": 0,
+          "seed": 8327750964328415,
+          "generator_state_sha256_before": "8b34cb6c97cdb2fcc74f032843191726fef74df6b345f09aed194808bb74f902",
+          "A_effective_prompt": "Photorealistic north-facing view of the Modern Office Corridor, from the midpoint of the office corridor. Sleek glass partitions frame the corridor ahead, with a minimalist floor lamp beside the eastern partition lending a refined accent to the spacious passage. Diffuse light and sleek glass finishes maintain an elegant, spacious atmosphere., with the horizon line centered, shot from an eye-level, straight-on camera, with no tilt",
+          "B_effective_prompt": "Photorealistic north-facing view of the Modern Office Corridor, from the same midpoint of the office corridor. Sleek glass partitions frame the corridor ahead, with a minimalist floor lamp beside the eastern partition lending a refined accent to the spacious passage. Diffuse light and sleek glass finishes maintain an elegant, spacious atmosphere., with the horizon line centered, shot from an eye-level camera, with no tilt",
+          "A_prompt_sha256": "94551ff3ee388766a91784b3a58fd4a61a00089e07fb147cec4179128274d59e",
+          "B_prompt_sha256": "f0c3a120a6d3c645eadb3c0f6e1a8924532fbac050923d1744641d83b32c3228",
+          "changes": [
+            {
+              "old": "from the midpoint of the office corridor",
+              "new": "from the same midpoint of the office corridor",
+              "reason_zh_TW": "同一走廊中點；不改 N/S 主軸。"
+            },
+            {
+              "old": "eye-level, straight-on camera",
+              "new": "eye-level camera",
+              "reason_zh_TW": "解除 canonical frontal 構圖；保留水平、eye-level、horizon centered/no tilt。"
+            }
+          ],
+          "A_reference": {
+            "original": "/home/pierce/Documents/research/E3DQA/worldexplorer-results/WorldExplorer/photorealistic/index_0215/stage_1_scaffold/four/000.png",
+            "copy": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/round2/references/index_0215/000.png",
+            "sha256": "90ab5b9d168bfc31cedeeb0d962e5233a03a8a41e2ce4a6e1eff694644b2b454"
+          }
+        },
+        {
+          "direction": "west",
+          "position": 2,
+          "seed": 8327750964328415,
+          "generator_state_sha256_before": "8b34cb6c97cdb2fcc74f032843191726fef74df6b345f09aed194808bb74f902",
+          "A_effective_prompt": "Photorealistic west-facing view of the Modern Office Corridor, from the midpoint of the office corridor. The western glass partition reveals layered reflections and the corridor floor along its base, continuing toward the northern passage at the right. Diffuse light and sleek glass finishes maintain an elegant, spacious atmosphere., with the horizon line centered, shot from an eye-level, straight-on camera, with no tilt",
+          "B_effective_prompt": "Photorealistic west-facing view of the Modern Office Corridor, from the same midpoint of the office corridor. The western glass partition reveals layered reflections and the corridor floor along its base, seen across the corridor rather than along its length, with the northern passage at the right. Diffuse light and sleek glass finishes maintain an elegant, spacious atmosphere., with the horizon line centered, shot from an eye-level camera, with no tilt",
+          "A_prompt_sha256": "a040ccd336f9a0b25174f871882403ef94f11f3548a0ef844d1eb2d95e99147b",
+          "B_prompt_sha256": "0f78a3d5273073828137a5dbe403d44d8b6c40fd60d4e8e403921a2a62b24882",
+          "changes": [
+            {
+              "old": "from the midpoint of the office corridor",
+              "new": "from the same midpoint of the office corridor",
+              "reason_zh_TW": "同一走廊中點；不改 N/S 主軸。"
+            },
+            {
+              "old": "continuing toward the northern passage at the right",
+              "new": "seen across the corridor rather than along its length, with the northern passage at the right",
+              "reason_zh_TW": "側向看既有玻璃隔間與底部地板；保留北在右，不刪 N/S 走廊。"
+            },
+            {
+              "old": "eye-level, straight-on camera",
+              "new": "eye-level camera",
+              "reason_zh_TW": "解除 canonical frontal 構圖；保留水平、eye-level、horizon centered/no tilt。"
+            }
+          ],
+          "A_reference": {
+            "original": "/home/pierce/Documents/research/E3DQA/worldexplorer-results/WorldExplorer/photorealistic/index_0215/stage_1_scaffold/four/002.png",
+            "copy": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/round2/references/index_0215/002.png",
+            "sha256": "d5fe40e4309450c81d921fca333f972c465d9510fa4ead7270847404b9c20f87"
+          }
+        },
+        {
+          "direction": "south",
+          "position": 4,
+          "seed": 8327750964328415,
+          "generator_state_sha256_before": "8b34cb6c97cdb2fcc74f032843191726fef74df6b345f09aed194808bb74f902",
+          "A_effective_prompt": "Photorealistic south-facing view of the Modern Office Corridor, from the midpoint of the office corridor. The same corridor recedes behind the observer between glass partitions, its uncluttered floor maintaining the spacious office atmosphere. Diffuse light and sleek glass finishes maintain an elegant, spacious atmosphere., with the horizon line centered, shot from an eye-level, straight-on camera, with no tilt",
+          "B_effective_prompt": "Photorealistic south-facing view of the Modern Office Corridor, from the same midpoint of the office corridor. The same corridor recedes behind the observer between glass partitions, its uncluttered floor maintaining the spacious office atmosphere. Diffuse light and sleek glass finishes maintain an elegant, spacious atmosphere., with the horizon line centered, shot from an eye-level camera, with no tilt",
+          "A_prompt_sha256": "0d2153107b9c330060c3ae847f32f9ae560471d05e9f90d7fa9f984b9d0e52ac",
+          "B_prompt_sha256": "cfef13a557f5b0243e1f1ede0bc128988ee94e629f8e1da03b89628d3ddc3aa4",
+          "changes": [
+            {
+              "old": "from the midpoint of the office corridor",
+              "new": "from the same midpoint of the office corridor",
+              "reason_zh_TW": "同一走廊中點；不改 N/S 主軸。"
+            },
+            {
+              "old": "eye-level, straight-on camera",
+              "new": "eye-level camera",
+              "reason_zh_TW": "解除 canonical frontal 構圖；保留水平、eye-level、horizon centered/no tilt。"
+            }
+          ],
+          "A_reference": {
+            "original": "/home/pierce/Documents/research/E3DQA/worldexplorer-results/WorldExplorer/photorealistic/index_0215/stage_1_scaffold/four/004.png",
+            "copy": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/round2/references/index_0215/004.png",
+            "sha256": "682ab8c6a0bc4cc7557ffe7c2070f496e239e37afc16652958bb365542298256"
+          }
+        },
+        {
+          "direction": "east",
+          "position": 6,
+          "seed": 8327750964328415,
+          "generator_state_sha256_before": "8b34cb6c97cdb2fcc74f032843191726fef74df6b345f09aed194808bb74f902",
+          "A_effective_prompt": "Photorealistic east-facing view of the Modern Office Corridor, from the midpoint of the office corridor. The eastern glass partition stretches along the passage, with the minimalist lamp's location toward the left-hand northern end. Diffuse light and sleek glass finishes maintain an elegant, spacious atmosphere., with the horizon line centered, shot from an eye-level, straight-on camera, with no tilt",
+          "B_effective_prompt": "Photorealistic east-facing view of the Modern Office Corridor, from the same midpoint of the office corridor. The eastern glass partition is seen across the corridor rather than along its length, with the minimalist lamp's location toward the left-hand northern end. Diffuse light and sleek glass finishes maintain an elegant, spacious atmosphere., with the horizon line centered, shot from an eye-level camera, with no tilt",
+          "A_prompt_sha256": "35c53410af711ace0e158ac12e8bd63b78a73b7c0160645f33efbd9eb93fb601",
+          "B_prompt_sha256": "1f43c707dc9592d71840244e70b3866ae8cf201095eef9b527dd3a30009da662",
+          "changes": [
+            {
+              "old": "from the midpoint of the office corridor",
+              "new": "from the same midpoint of the office corridor",
+              "reason_zh_TW": "同一走廊中點；不改 N/S 主軸。"
+            },
+            {
+              "old": "The eastern glass partition stretches along the passage",
+              "new": "The eastern glass partition is seen across the corridor rather than along its length",
+              "reason_zh_TW": "側向看既有東玻璃隔間，保留北端燈在左；不換成實牆、不增通道。"
+            },
+            {
+              "old": "eye-level, straight-on camera",
+              "new": "eye-level camera",
+              "reason_zh_TW": "解除 canonical frontal 構圖；保留水平、eye-level、horizon centered/no tilt。"
+            }
+          ],
+          "A_reference": {
+            "original": "/home/pierce/Documents/research/E3DQA/worldexplorer-results/WorldExplorer/photorealistic/index_0215/stage_1_scaffold/four/006.png",
+            "copy": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/round2/references/index_0215/006.png",
+            "sha256": "f6de7e2090bffc01f0c58e3474b8a7d1c2f9e84ff111f367fd35a74c2e42cd9a"
+          }
+        }
+      ],
+      "caption_source_image": {
+        "original": "/home/pierce/Documents/research/E3DQA/fantasyworld-results/deliverables/2026-10-21_0000_experiment-highlight-pack/full-backup/remote-project/curated_set/photorealistic/0215.jpg",
+        "copy": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/round2/references/index_0215/caption-source.jpg",
+        "sha256": "88c013ad230c5e9c27beec2360e7e4c093ec239bf8ce99e855259e38b0366a59",
+        "purpose": "caption context only, not image conditioning or multiview ground truth"
+      }
+    }
+  ]
+}

@@ -13,6 +13,7 @@ import time
 from typing import Any
 
 PILOT_SHA = '8724414475f4631c04f67ca2e41ad40930d77bd6e80615131e5cf11c3ffde02a'
+ROUND2_SHA = '844cc711d08e0f88667557d5c122fe84d750e0263ec3afaa62cabe19bc40e7f2'
 REVISION = '45d95c497444bbaebe766e1528792fc9158c0c3a'
 PARAMETERS = dict(height=576, width=576, num_inference_steps=100,
                   guidance_scale=3.5, max_sequence_length=512, num_images_per_prompt=1)
@@ -24,21 +25,27 @@ def digest(data):
 
 def read_pilot(path):
     raw = Path(path).read_bytes()
-    if digest(raw) != PILOT_SHA:
+    if digest(raw) not in (PILOT_SHA, ROUND2_SHA):
         raise ValueError('Pilot differs from approved exact input')
     c = json.loads(raw)
     assert c['fixed']['revision'] == REVISION
     assert c['fixed']['parameters'] == PARAMETERS
-    assert [a['position'] for a in c['arms']] == [0, 2, 4, 6]
-    assert [a['direction'] for a in c['arms']] == ['north', 'west', 'south', 'east']
+    scenes = c.get('scenes', [c])
+    if 'scenes' in c:
+        assert [s['source_index'] for s in scenes] == [3, 436, 215]
+    for scene in scenes:
+        assert [a['position'] for a in scene['arms']] == [0, 2, 4, 6]
+        assert [a['direction'] for a in scene['arms']] == ['north', 'west', 'south', 'east']
     return c
 
 
 def plan(c) -> list[dict[str, Any]]:
-    return [dict(arm=arm, direction=view['direction'], position=view['position'],
+    return [dict(arm=arm, source_index=scene.get('source_index', 340),
+                 expected_rng=scene.get('historical_generator_state_sha256_before', c['fixed'].get('generator_state_sha256_before')),
+                 direction=view['direction'], position=view['position'],
                  effective_prompt=view[arm + '_effective_prompt'],
-                 seed=c['fixed']['actual_four_seed'], parameters=dict(PARAMETERS))
-            for arm in ('A', 'B') for view in c['arms']]
+                 seed=scene.get('actual_four_seed', c['fixed'].get('actual_four_seed')), parameters=dict(PARAMETERS))
+            for scene in c.get('scenes', [c]) for arm in ('A', 'B') for view in scene['arms']]
 
 
 def tensor_hash(tensor):
@@ -61,14 +68,14 @@ def generate(c, pipe, torch, root, hash_tensor=tensor_hash):
     records = []
     try:
         for item in plan(c):
-            folder = root / item['arm'] / 'photorealistic/index_0340/stage_1_scaffold/four'
+            folder = root / item['arm'] / f"photorealistic/index_{item['source_index']:04}/stage_1_scaffold/four"
             folder.mkdir(parents=True, exist_ok=True)
             target = folder / f"{item['position']:03}.png"
             if target.exists():
                 raise FileExistsError(target)
             generator = torch.Generator('cpu').manual_seed(item['seed'])
             before = digest(bytes(generator.get_state().tolist()))
-            assert before == c['fixed']['generator_state_sha256_before']
+            assert before == item['expected_rng']
             captured.clear()
             torch.cuda.synchronize()
             started = time.monotonic()
@@ -87,8 +94,11 @@ def generate(c, pipe, torch, root, hash_tensor=tensor_hash):
             with (root / 'calls.jsonl').open('a') as f:
                 f.write(json.dumps(record) + '\n')
             print('GENERATED', item['arm'], item['direction'], elapsed, flush=True)
-        assert len(records) == 8
-        assert len({r['initial_packed_latents']['sha256'] for r in records}) == 1
+        assert len(records) == len(plan(c))
+        for index in {r['source_index'] for r in records}:
+            paired = [r for r in records if r['source_index'] == index]
+            assert len(paired) == 8
+            assert len({r['initial_packed_latents']['sha256'] for r in paired}) == 1
         return records
     finally:
         pipe.prepare_latents = original_prepare
@@ -113,7 +123,7 @@ def main():
     assert model['status'] == 'PASS' and model['revision'] == REVISION
     root.mkdir(parents=True, exist_ok=False)
     started = time.monotonic()
-    receipt = {'status': 'started', 'model': model, 'pilot_sha256': PILOT_SHA, 'plan': plan(c)}
+    receipt = {'status': 'started', 'model': model, 'pilot_sha256': digest(Path(args.pilot).read_bytes()), 'plan': plan(c)}
     (root / 'receipt.json').write_text(json.dumps(receipt, indent=2))
     try:
         shutil.copyfile(args.pilot, root / 'pilot.json')
@@ -128,7 +138,7 @@ def main():
             src = source_dir / name
             shutil.copyfile(src, provenance / name)
             receipt['source_hashes'][name] = digest(src.read_bytes())
-        receipt['authorization'] = 't_bc3ecc21 user-approved RTX5090 same-machine A/B eight even images; original prepared pilot unchanged'
+        receipt['authorization'] = 'PM exact-SHA approval recorded on task t_e4315600 for round2 24 images; original t_bc3ecc21 scope remains eight images. No rerolls.'
         packages = {dist.metadata['Name']: dist.version for dist in importlib.metadata.distributions()}
         (root / 'packages.json').write_text(json.dumps(packages, indent=2) + '\n')
         os.environ['HF_HUB_OFFLINE'] = '1'
