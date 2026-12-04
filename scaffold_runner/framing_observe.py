@@ -10,17 +10,17 @@ import json, subprocess
 root = Path('/mnt/NAS/E3DQA_project/E3DQA_generation_methods')
 task = root / '.cache/worldexplorer-5090/t_bc3ecc21'
 report = {}
-for name in ['model.json', 'cpu-accept.json']:
+for name in ['model-http.json' if (task/'http-recovery.json').exists() else 'model.json', 'cpu-accept.json']:
  p = task/name
  if p.exists():
   data = json.loads(p.read_text())
   report[name] = {'status': data['status'], 'verified_files': len(data.get('files', [])), 'verified_bytes': sum(x['bytes'] for x in data.get('files', [])), 'last_verified': data.get('files', [{}])[-1].get('name') if data.get('files') else None}
-p = task/'setup.exit'
+p = task/('model-http.exit' if (task/'http-recovery.json').exists() else 'setup.exit')
 report['setup_exit'] = p.read_text().strip() if p.exists() else None
 blobs = root/'.models/huggingface/hub/models--black-forest-labs--FLUX.1-dev/blobs'
 report['incomplete'] = [{'file': p.name, 'bytes': p.stat().st_size} for p in blobs.glob('*.incomplete')]
 report['gpu_jobs'] = subprocess.check_output(['nvidia-smi', '--query-compute-apps=pid,process_name,used_memory', '--format=csv,noheader'], text=True).strip()
-report['setup_process'] = subprocess.run(['ps', '-o', 'pid,ppid,etime,stat,args', '-p', '1376996,1379607'], text=True, capture_output=True).stdout
+report['setup_process'] = subprocess.run(['ps', '-o', 'pid,ppid,etime,stat,args', '-p', '1376996,1379607,1393666,1393675,1393676'], text=True, capture_output=True).stdout
 print(json.dumps(report))
 '''
 

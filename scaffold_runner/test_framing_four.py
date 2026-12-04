@@ -80,6 +80,24 @@ class FramingTests(unittest.TestCase):
                 runner.generate(c, pipe, torch, Path(d), hash_tensor=lambda t: 'mock-observer-only')
             self.assertEqual(len(pipe.calls), 8)
 
+    def test_verifier_rejects_incomplete_run(self):
+        from framing_verify import verify
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / 'receipt.json').write_text(json.dumps({'status': 'started'}))
+            with self.assertRaises(AssertionError):
+                verify(root, Path(__file__).parent / 'fixtures/framing0340.json')
+
+    def test_verifier_does_not_accept_empty_pass_receipt(self):
+        from framing_verify import verify
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / 'receipt.json').write_text(json.dumps({'status': 'PASS', 'exit_code': 0, 'records': []}))
+            (root / 'exit.code').write_text('0\n')
+            (root / 'calls.jsonl').write_text('')
+            with self.assertRaises(AssertionError):
+                verify(root, Path(__file__).parent / 'fixtures/framing0340.json')
+
     def test_failure_restores_observer_no_retry(self):
         c = copy.deepcopy(self.pilot)
         c['fixed']['generator_state_sha256_before'] = runner.digest(bytes([1, 2, 3]))

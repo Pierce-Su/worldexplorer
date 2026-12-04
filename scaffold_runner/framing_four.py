@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import importlib.metadata
+import inspect
 import json
 import os
 from pathlib import Path
@@ -117,6 +118,19 @@ def main():
     try:
         shutil.copyfile(args.pilot, root / 'pilot.json')
         shutil.copyfile(__file__, root / 'framing_four.source.py')
+        shutil.copyfile(args.model_report, root / 'model-verification.json')
+        source_dir = Path(__file__).resolve().parent
+        receipt['code_commit'] = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=source_dir, text=True).strip()
+        receipt['source_hashes'] = {}
+        provenance = root / 'provenance'
+        provenance.mkdir()
+        for name in ['framing_four.py', 'framing_model.py', 'framing_nas_env.sh', 'framing_verify.py', 'FRAMING_5090.md']:
+            src = source_dir / name
+            shutil.copyfile(src, provenance / name)
+            receipt['source_hashes'][name] = digest(src.read_bytes())
+        receipt['authorization'] = 't_bc3ecc21 user-approved RTX5090 same-machine A/B eight even images; original prepared pilot unchanged'
+        packages = {dist.metadata['Name']: dist.version for dist in importlib.metadata.distributions()}
+        (root / 'packages.json').write_text(json.dumps(packages, indent=2) + '\n')
         os.environ['HF_HUB_OFFLINE'] = '1'
         os.environ['TRANSFORMERS_OFFLINE'] = '1'
         import torch
@@ -144,6 +158,7 @@ def main():
         receipt['cuda_bf16_smoke'] = 'PASS'
         load_start = time.monotonic()
         pipe = FluxPipeline.from_pretrained(model['snapshot'], torch_dtype=torch.bfloat16, local_files_only=True)
+        receipt['flux_call_defaults'] = {k: str(v.default) for k, v in inspect.signature(pipe.__call__).parameters.items() if v.default is not inspect.Parameter.empty}
         pipe.enable_model_cpu_offload()
         pipe.enable_attention_slicing(slice_size='max')
         receipt['model_load_calls'] = 1
