@@ -128,6 +128,10 @@ def main():
                     ['torch', 'torchvision', 'diffusers', 'transformers', 'accelerate', 'numpy',
                      'Pillow', 'safetensors', 'huggingface-hub']}
         assert all(versions[k] == c['fixed']['versions'][k] for k in versions)
+        # Recheck after potentially slow NAS hashing/imports, before CUDA initialization.
+        fresh_jobs = subprocess.check_output(['nvidia-smi', '--query-compute-apps=pid', '--format=csv,noheader'], text=True).strip()
+        if fresh_jobs:
+            raise RuntimeError('GPU admission changed during CPU preflight; no GPU work started')
         receipt.update(versions=versions, python=sys.version, torch_cuda=torch.version.cuda,
                        gpu=torch.cuda.get_device_name(), capability=torch.cuda.get_device_capability(),
                        driver=subprocess.check_output(['nvidia-smi', '--query-gpu=driver_version', '--format=csv,noheader'], text=True).strip())
