@@ -45,11 +45,25 @@ class Round2Tests(unittest.TestCase):
         torch = SimpleNamespace(Generator=Generator, cuda=SimpleNamespace(synchronize=lambda: None))
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
-            records = runner.generate(self.c, pipe, torch, root, hash_tensor=lambda t: 'mock-only')
+            records = runner.generate(self.c, pipe, torch, root,
+                                      hash_tensor=lambda t: str(pipe.calls[-1][1]['generator'].seed))
+            self.assertEqual(len({r['initial_packed_latents']['sha256'] for r in records}),3)
             self.assertEqual(len(records),24)
             self.assertEqual(len(list(root.rglob('*.png'))),24)
             self.assertEqual(len({id(x[1]['generator']) for x in pipe.calls}),24)
             with self.assertRaises(FileExistsError): runner.generate(self.c,pipe,torch,root)
             self.assertEqual(len(pipe.calls),24)
+
+    def test_noise_mismatch_fails_closed(self):
+        for scene in self.c['scenes']:
+            scene['historical_generator_state_sha256_before'] = runner.digest(bytes([1,2,3]))
+        pipe = Pipeline()
+        original = pipe.prepare_latents
+        torch = SimpleNamespace(Generator=Generator, cuda=SimpleNamespace(synchronize=lambda: None))
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaises(AssertionError):
+                runner.generate(self.c,pipe,torch,Path(d),hash_tensor=lambda t: str(len(pipe.calls)))
+            self.assertEqual(len(pipe.calls),24)
+            self.assertEqual(pipe.prepare_latents,original)
 
 if __name__ == '__main__': unittest.main()
