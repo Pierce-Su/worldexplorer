@@ -6,6 +6,7 @@ mountpoint -q /mnt/NAS
 export WE_CACHE="$WE_ROOT/.cache/worldexplorer-5090"
 export TMPDIR="$WE_CACHE/tmp" XDG_CACHE_HOME="$WE_CACHE/xdg"
 export UV_CACHE_DIR="$WE_CACHE/uv" UV_PYTHON_INSTALL_DIR="$WE_ROOT/.environments/worldexplorer-5090-python"
+export UV_PYTHON_BIN_DIR="$WE_ROOT/.environments/worldexplorer-5090-bin"
 export PIP_CACHE_DIR="$WE_CACHE/pip" TORCH_HOME="$WE_CACHE/torch"
 export TORCH_EXTENSIONS_DIR="$WE_CACHE/torch-extensions" TRITON_CACHE_DIR="$WE_CACHE/triton"
 export CUDA_CACHE_PATH="$WE_CACHE/cuda" HF_HOME="$WE_CACHE/huggingface"
