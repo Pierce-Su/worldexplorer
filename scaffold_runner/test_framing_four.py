@@ -42,7 +42,7 @@ class Pipeline:
 class FramingTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.pilot = runner.read_pilot(os.environ['WE_PILOT'])
+        cls.pilot = runner.read_pilot(os.environ.get('WE_PILOT', str(Path(__file__).parent / 'fixtures/framing0340.json')))
 
     def test_frozen_input(self):
         with tempfile.TemporaryDirectory() as d:

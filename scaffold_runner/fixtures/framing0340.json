@@ -1,0 +1,295 @@
+{
+  "schema": "worldexplorer-framing-pilot/v1",
+  "task": "t_0a5167a5",
+  "status": "prepared_not_executed",
+  "execution_authorized": false,
+  "target": null,
+  "scene": {
+    "source_index": 340,
+    "variant": "photorealistic",
+    "scene_type": "indoor",
+    "category": "Public spaces",
+    "original_caption": "In the Historic Library, towering bookshelves and a stone tablet display create an atmosphere of ancient wisdom and knowledge.",
+    "source_caption_key": "samples[index=340].photorealistic.prompt",
+    "source_content": "Historic Library, bookshelves, stone tablets display",
+    "original_path": "static/photorealistic/indoor/public_spaces/040.jpg",
+    "generated_scene_identity": "the Historic Library",
+    "source_camera_path": [
+      "push_in"
+    ]
+  },
+  "lineage": {
+    "manifest": "/home/pierce/Documents/research/E3DQA/worldexplorer-results/WorldExplorer/photorealistic/index_0340/stage_1_scaffold/manifest.json",
+    "manifest_sha256": "bff38659dc61edd679b10082b54d7e2df525dc0db8cac05ab3bb7650c63455f0",
+    "sidecar": "/home/pierce/Documents/research/E3DQA/worldexplorer-results/provenance/inputs/worldexplorer_photorealistic70_four_directions.v1.json",
+    "sidecar_sha256": "9430487a831c93e7ffe14d14175b3c26f6373602ed771017a56897a29e1d6bd6",
+    "upstream_commit": "e661fcc71fb6cf087bcd9cc676345e30e11aa6b2",
+    "runtime_code_identity": "e2f4ebf9514a75a878bfe574135c56d408f9ff8d3b0a5e83c92ebe305dd9e7bb",
+    "fork_runner_commit": "203f25aa820b29b5cd6a543b0b8c8f76c198672c",
+    "original_gpu": "NVIDIA GeForce RTX 3090",
+    "original_instance_id": "63672035",
+    "original_suffix": ", with the horizon line centered, shot from an eye-level, straight-on camera, with no tilt"
+  },
+  "fixed": {
+    "model_id": "black-forest-labs/FLUX.1-dev",
+    "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+    "model_file_sha256": {
+      ".gitattributes": "748878225682b19c0d6b285019440f8881aa1bf89d66941660f12d6e938184db",
+      "LICENSE.md": "6f7b3d94ddd94380a4dc2d1211ed57883d320dea96f4393b34d4a454041029e1",
+      "README.md": "b6c31667f921e2c43d7a7c69e9667468aab8c8b2ce54ce25d52605043c7bc7f3",
+      "ae.safetensors": "afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38",
+      "dev_grid.jpg": "37a587d0ff3d9dda0d8ab59d65342c0242ffb909573d8d998d599e3401d3d7e9",
+      "flux1-dev.safetensors": "4610115bb0c89560703c892c59ac2742fa821e60ef5871b33493ba544683abd7",
+      "model_index.json": "24946df21ff25e210486b5f6b14208983a90c9c73f8d48cfa724c0e4e03f7201",
+      "scheduler/scheduler_config.json": "63b6d2fa93579e383a308009bfd5ae12e61f8950017dd749302f8d54bb3520b6",
+      "text_encoder/config.json": "d79d5c8c6ce85112a923d621a5412886ddbbb0636210fc0f72f450582e675542",
+      "text_encoder/model.safetensors": "893d67a23f4693ed42cdab4cbad7fe3e727cf59609c40da28a46b5470f9ed082",
+      "text_encoder_2/config.json": "9001e5a8ae0571a362f806b87b6105dd1a15c33dca237b606d2561164109beeb",
+      "text_encoder_2/model-00001-of-00002.safetensors": "ec87bffd1923e8b2774a6d240c922a41f6143081d52cf83b8fe39e9d838c893e",
+      "text_encoder_2/model-00002-of-00002.safetensors": "a5640855b301fcdbceddfa90ae8066cd9414aff020552a201a255ecf2059da00",
+      "text_encoder_2/model.safetensors.index.json": "3bacec0f0cf392399d4a385908f67dd73df99c9e9cfee669f148858ba9fbdb0a",
+      "tokenizer/merges.txt": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+      "tokenizer/special_tokens_map.json": "2cdb3b8331a60c92fc1e55a13e9fd61fd2293c5a51275fdcccd62b780052530e",
+      "tokenizer/tokenizer_config.json": "6bdcee9ccce2a16ca2b4c0c5ed00b42c50ea225f4472a8c4c1e963a2902c2881",
+      "tokenizer/vocab.json": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349",
+      "tokenizer_2/special_tokens_map.json": "7a1985a994c41886db38c719d2a3d2f40606663cc19d7c5d6a85d349320e06d2",
+      "tokenizer_2/spiece.model": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+      "tokenizer_2/tokenizer.json": "f5dfec163765e18e270537fe896c49f5fad74db1525641d9b255a3008b999596",
+      "tokenizer_2/tokenizer_config.json": "1a3d2db64215ed77854dd4208aac5f8361c1b5471cabd19c0ef1472d1a895eb0",
+      "transformer/config.json": "4f601e115ed85ab891646f03d17dca39d61278eca4b618e8c642cad71495fee8",
+      "transformer/diffusion_pytorch_model-00001-of-00003.safetensors": "d86a3038eacaa720682cb9b1da3c49fecf8a3ded605af4def6061eaa18903eb8",
+      "transformer/diffusion_pytorch_model-00002-of-00003.safetensors": "5e830704a83aa938dfaf23da308100a1c44b83fa084283abf1d163ea727e5f7a",
+      "transformer/diffusion_pytorch_model-00003-of-00003.safetensors": "0d9c7c663217d1c3d44a6deed4e1cf1ac09fbc2c4137c47de1e3d74c959833de",
+      "transformer/diffusion_pytorch_model.safetensors.index.json": "780ee2abafdd8abcb64d97be0154f1481f51e3cce1899fbad98723e4fb6c15e0",
+      "vae/config.json": "ad6f0acb584ceb3d136d1e32b684dec65db24bffe9223df2bac0b45539d4e6b5",
+      "vae/diffusion_pytorch_model.safetensors": "f5b59a26851551b67ae1fe58d32e76486e1e812def4696a4bea97f16604d40a3"
+    },
+    "versions": {
+      "torch": "2.8.0+cu128",
+      "diffusers": "0.35.1",
+      "transformers": "4.56.2",
+      "accelerate": "1.10.1",
+      "numpy": "1.26.4",
+      "open3d": "0.19.0",
+      "pytorch3d": "0.7.8",
+      "opencv-python": "4.11.0.86",
+      "scipy": "1.15.3",
+      "Pillow": "11.3.0",
+      "torchvision": "0.23.0+cu128",
+      "safetensors": "0.6.2",
+      "huggingface-hub": "0.35.3",
+      "plotly": "6.3.0"
+    },
+    "python": "3.10.22 (main, Oct  9 2026, 15:21:30) [Clang 22.1.3 ]",
+    "parameters": {
+      "height": 576,
+      "width": 576,
+      "num_inference_steps": 100,
+      "guidance_scale": 3.5,
+      "max_sequence_length": 512,
+      "num_images_per_prompt": 1
+    },
+    "base_seed": 0,
+    "actual_four_seed": 365121325966801498,
+    "generator_device": "cpu",
+    "generator_reset": "new CPU Generator.manual_seed(actual_four_seed) before EACH view in EACH arm",
+    "generator_state_sha256_before": "bd65aa18f2e371539e6769993a09439902b7f86b0025c54910a5c73ecdac2eb6",
+    "initial_noise": "No standalone latent tensor saved in A; reset same CPU RNG under identical versions/shape/dtype/random-call order; future execution must hash generated initial noise in both arms and verify equality. Seed/state hash alone is not evidence of saved original latent bytes.",
+    "dtype": "bfloat16",
+    "cpu_offload": true,
+    "attention_slicing": "max",
+    "negative_prompt": null,
+    "negative_prompt_2": null,
+    "true_cfg_scale": 1.0,
+    "prompt_2": null,
+    "latents": null,
+    "output_type": "pil",
+    "conditioning": "text only; no image, depth or other view conditioning",
+    "vae_tiling": "No call in original backend; observed runtime state not separately logged. Do not silently toggle."
+  },
+  "scope": {
+    "view_order": [
+      "north",
+      "west",
+      "south",
+      "east"
+    ],
+    "positions": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "odd": false,
+    "depth": false,
+    "expansion": false,
+    "reroll": false,
+    "selection": "retain every image; no best-of",
+    "suffix_policy": "B strings are already EFFECTIVE prompts. Pass directly; do not append original wrapper again.",
+    "invocation_warning": "Existing full scaffold runner proceeds to depth/inpaint; do NOT run unmodified full runner for this pilot. Execution card must implement/review four-only entry."
+  },
+  "arms": [
+    {
+      "direction": "north",
+      "position": 0,
+      "A_effective_prompt": "Photorealistic north-facing view of the Historic Library, from the central library aisle. The stone tablet display occupies the far end of the aisle, framed by towering shelves filled with books in the historic library. Subdued diffuse light emphasizes old books, shelving, and stone surfaces., with the horizon line centered, shot from an eye-level, straight-on camera, with no tilt",
+      "B_effective_prompt": "Photorealistic north-facing view of the Historic Library, from the same open shared area. The stone tablet display occupies the northern side of the shared area, framed by towering shelves filled with books in the historic library. Subdued diffuse light emphasizes old books, shelving, and stone surfaces., with the horizon line centered, shot from an eye-level camera, with no tilt",
+      "A_reference": {
+        "original": "/home/pierce/Documents/research/E3DQA/worldexplorer-results/WorldExplorer/photorealistic/index_0340/stage_1_scaffold/four/000.png",
+        "pilot_copy": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/A-reference/000.png",
+        "sha256": "bd2d61728f145cb2958b5d1aaf4eef0da56c962181dd153db29a617a456c78ae"
+      },
+      "seed": 365121325966801498,
+      "generator_state_sha256_before": "bd65aa18f2e371539e6769993a09439902b7f86b0025c54910a5c73ecdac2eb6",
+      "changes": [
+        {
+          "old": "from the central library aisle",
+          "new": "from the same open shared area",
+          "reason_zh_TW": "四向同點共享區域，取消通道定位；open不代表增加房間大小。"
+        },
+        {
+          "old": "the far end of the aisle",
+          "new": "the northern side of the shared area",
+          "reason_zh_TW": "保留石板北側配置，去掉走廊盡頭的深軸。"
+        },
+        {
+          "old": "eye-level, straight-on camera",
+          "new": "eye-level camera",
+          "reason_zh_TW": "只移除frontal構圖詞，保留eye-level、horizon centered及no tilt。"
+        }
+      ]
+    },
+    {
+      "direction": "west",
+      "position": 2,
+      "A_effective_prompt": "Photorealistic west-facing view of the Historic Library, from the central library aisle. Tall bookshelves rise close along the western aisle, their repeated book spines and weathered shelving leading toward the display-side corner at the right. Subdued diffuse light emphasizes old books, shelving, and stone surfaces., with the horizon line centered, shot from an eye-level, straight-on camera, with no tilt",
+      "B_effective_prompt": "Photorealistic west-facing view of the Historic Library, from the same open shared area. Tall bookshelves rise along the western side of the shared area, their repeated book spines and weathered shelving seen obliquely beside the display-side corner at the right. Subdued diffuse light emphasizes old books, shelving, and stone surfaces., with the horizon line centered, shot from an eye-level camera, with no tilt",
+      "A_reference": {
+        "original": "/home/pierce/Documents/research/E3DQA/worldexplorer-results/WorldExplorer/photorealistic/index_0340/stage_1_scaffold/four/002.png",
+        "pilot_copy": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/A-reference/002.png",
+        "sha256": "75866f2eb50beb5f46a7454a9a50cecf400e20264110d3f5cc3c776a1f9ff2c4"
+      },
+      "seed": 365121325966801498,
+      "generator_state_sha256_before": "bd65aa18f2e371539e6769993a09439902b7f86b0025c54910a5c73ecdac2eb6",
+      "changes": [
+        {
+          "old": "from the central library aisle",
+          "new": "from the same open shared area",
+          "reason_zh_TW": "四向同點共享區域，取消通道定位。"
+        },
+        {
+          "old": "rise close along the western aisle",
+          "new": "rise along the western side of the shared area",
+          "reason_zh_TW": "保留西側書架，不強迫狹窄近側通道。"
+        },
+        {
+          "old": "leading toward the display-side corner at the right",
+          "new": "seen obliquely beside the display-side corner at the right",
+          "reason_zh_TW": "保留右側展示區角落關係，將引導長軸改為斜看書架。"
+        },
+        {
+          "old": "eye-level, straight-on camera",
+          "new": "eye-level camera",
+          "reason_zh_TW": "只移除frontal構圖詞，保留eye-level、horizon centered及no tilt。"
+        }
+      ]
+    },
+    {
+      "direction": "south",
+      "position": 4,
+      "A_effective_prompt": "Photorealistic south-facing view of the Historic Library, from the central library aisle. The rear bookshelves close the library aisle with dense ranks of books, sustaining the same quiet atmosphere of age and knowledge. Subdued diffuse light emphasizes old books, shelving, and stone surfaces., with the horizon line centered, shot from an eye-level, straight-on camera, with no tilt",
+      "B_effective_prompt": "Photorealistic south-facing view of the Historic Library, from the same open shared area. The rear bookshelves bound the southern side of the shared area with dense ranks of books, sustaining the same quiet atmosphere of age and knowledge. Subdued diffuse light emphasizes old books, shelving, and stone surfaces., with the horizon line centered, shot from an eye-level camera, with no tilt",
+      "A_reference": {
+        "original": "/home/pierce/Documents/research/E3DQA/worldexplorer-results/WorldExplorer/photorealistic/index_0340/stage_1_scaffold/four/004.png",
+        "pilot_copy": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/A-reference/004.png",
+        "sha256": "8cbeb80ab728c4581d96ef21808bd5eeb66658a1d0f8a8677a5948023313d61c"
+      },
+      "seed": 365121325966801498,
+      "generator_state_sha256_before": "bd65aa18f2e371539e6769993a09439902b7f86b0025c54910a5c73ecdac2eb6",
+      "changes": [
+        {
+          "old": "from the central library aisle",
+          "new": "from the same open shared area",
+          "reason_zh_TW": "四向同點共享區域，取消通道定位。"
+        },
+        {
+          "old": "close the library aisle",
+          "new": "bound the southern side of the shared area",
+          "reason_zh_TW": "保留後方書架邊界，不以通道封口描述。"
+        },
+        {
+          "old": "eye-level, straight-on camera",
+          "new": "eye-level camera",
+          "reason_zh_TW": "只移除frontal構圖詞，保留eye-level、horizon centered及no tilt。"
+        }
+      ]
+    },
+    {
+      "direction": "east",
+      "position": 6,
+      "A_effective_prompt": "Photorealistic east-facing view of the Historic Library, from the central library aisle. The eastern shelves face the western books, their tall vertical structure returning toward the stone tablet display at the left. Subdued diffuse light emphasizes old books, shelving, and stone surfaces., with the horizon line centered, shot from an eye-level, straight-on camera, with no tilt",
+      "B_effective_prompt": "Photorealistic east-facing view of the Historic Library, from the same open shared area. The eastern shelves face the western books, their tall vertical structure seen obliquely toward the stone tablet display at the left. Subdued diffuse light emphasizes old books, shelving, and stone surfaces., with the horizon line centered, shot from an eye-level camera, with no tilt",
+      "A_reference": {
+        "original": "/home/pierce/Documents/research/E3DQA/worldexplorer-results/WorldExplorer/photorealistic/index_0340/stage_1_scaffold/four/006.png",
+        "pilot_copy": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/A-reference/006.png",
+        "sha256": "51d8697046396a435058ee264734bcd826938cf1ea8f5f1de4801e462683e1dd"
+      },
+      "seed": 365121325966801498,
+      "generator_state_sha256_before": "bd65aa18f2e371539e6769993a09439902b7f86b0025c54910a5c73ecdac2eb6",
+      "changes": [
+        {
+          "old": "from the central library aisle",
+          "new": "from the same open shared area",
+          "reason_zh_TW": "四向同點共享區域，取消通道定位。"
+        },
+        {
+          "old": "returning toward the stone tablet display at the left",
+          "new": "seen obliquely toward the stone tablet display at the left",
+          "reason_zh_TW": "保留東西書架相向與左側石板關係，以斜看取代returning引導軸。"
+        },
+        {
+          "old": "eye-level, straight-on camera",
+          "new": "eye-level camera",
+          "reason_zh_TW": "只移除frontal構圖詞，保留eye-level、horizon centered及no tilt。"
+        }
+      ]
+    }
+  ],
+  "budget": {
+    "reuse_A": {
+      "new_images": 4,
+      "inference_steps_total": 400,
+      "comparison": "historical A versus new B; hardware/version confounded if target differs"
+    },
+    "same_machine_AB": {
+      "new_images": 8,
+      "inference_steps_total": 800,
+      "comparison": "A-new and B-new paired on approved target; keep historical A too",
+      "approval_required": "PM/user must approve extra four A images; no implied authorization"
+    },
+    "historical_3090_four_seconds": 277.7717537721619,
+    "historical_3090_four_minutes": 4.629529229536032,
+    "historical_3090_eight_minutes_linear_reference": 9.259058459072063,
+    "timing_evidence": "/home/pierce/Documents/research/E3DQA/worldexplorer-results/provenance/deploy-t_fbdb447d/batch.timings.jsonl",
+    "limitations": "Historical compute reference only, excludes new setup/download/hash/load/I/O overhead. Not a PRO6000 estimate or monetary quote; no approved hourly rate or execution target."
+  },
+  "acceptance": {
+    "reference_panel": "A-reference-four.png",
+    "future_comparison": "comparison-AB.png: two rows A/B, NWSE columns, every tile 576x576 uncropped; outside labels; no normalization or cherry-picking",
+    "paired_machine_if_approved": "comparison-Anew-Bnew.png plus original A kept separately; do not mislabel A-new as historical A",
+    "records": "Save all prompts, parameter values, model hashes, package/CUDA/driver/GPU identity, per-view RNG-state and initial-noise hashes, timings, exit status, output PNG SHA256. Record failure without reroll.",
+    "visual_review": [
+      "Each direction: apparent free foreground floor span near bottom 25%, narrow/moderate/broad; mark occlusion/uncertainty, not metric traversable width.",
+      "Each direction: dominant long-axis convergence/vanishing-point centrality, weak/moderate/strong; record shelf/floor edge evidence.",
+      "Each direction: relative wall/shelf/stone-display orientation, frontal versus oblique, caption fidelity and new-object drift.",
+      "Whole set: compare all four outcomes including regressions; four yaw prompts do not prove shared room geometry."
+    ],
+    "not_claimed": [
+      "3D convexity",
+      "camera free-space proof",
+      "orbit/figure-eight swept-region validity",
+      "single-word causality",
+      "guaranteed improvement"
+    ]
+  }
+}
