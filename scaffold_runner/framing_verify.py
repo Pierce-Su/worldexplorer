@@ -16,12 +16,12 @@ def verify(root, pilot_path):
     expected = plan(c)
     assert len(records) == len(expected) and records == receipt['records']
     assert receipt['model_load_calls'] == 1 and receipt['cuda_bf16_smoke'] == 'PASS'
-    actual_paths = {str(p.relative_to(root)) for arm in ('A', 'B') for p in (root / arm).rglob('*.png')}
+    actual_paths = {str(p.relative_to(root)) for arm in ('A', 'B', 'C') for p in (root / arm).rglob('*.png')}
     desired_paths = {f"{x['arm']}/photorealistic/index_{x['source_index']:04}/stage_1_scaffold/four/{x['position']:03}.png" for x in expected}
     assert actual_paths == desired_paths
     for index in {r['source_index'] for r in records}:
         paired = [r for r in records if r['source_index'] == index]
-        assert len(paired) == 8
+        assert len(paired) == 4 * len(c.get('scope', {}).get('arms', ['A', 'B']))
         assert len({r['initial_packed_latents']['sha256'] for r in paired}) == 1
     assert len({tuple(r['initial_packed_latents']['shape']) for r in records}) == 1
     assert {r['initial_packed_latents']['dtype'] for r in records} == {'torch.bfloat16'}
