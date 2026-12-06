@@ -16,7 +16,7 @@ def verify(root, pilot_path):
     expected = plan(c)
     assert len(records) == len(expected) and records == receipt['records']
     assert receipt['model_load_calls'] == 1 and receipt['cuda_bf16_smoke'] == 'PASS'
-    actual_paths = {str(p.relative_to(root)) for arm in ('A', 'B', 'C') for p in (root / arm).rglob('*.png')}
+    actual_paths = {str(p.relative_to(root)) for arm in ('A', 'B', 'C', 'D') for p in (root / arm).rglob('*.png')}
     desired_paths = {f"{x['arm']}/photorealistic/index_{x['source_index']:04}/stage_1_scaffold/four/{x['position']:03}.png" for x in expected}
     assert actual_paths == desired_paths
     for index in {r['source_index'] for r in records}:
@@ -42,7 +42,7 @@ def verify(root, pilot_path):
         draw.text((576 * col + 8, 608 * row + 9), f"{record['source_index']:04} / {record['arm']}-new / {record['direction']} / {record['position']:03}", fill='black')
         assert panel.crop((576*col, 608*row+32, 576*(col+1), 608*row+608)).tobytes() == rgb.tobytes()
         images.append(dict(path=record['output'], sha256=record['png_sha256'], seconds=record['seconds']))
-    target = root / 'comparison-Anew-Bnew.png'
+    target = root / ('comparison-D-new.png' if c.get('scope', {}).get('arms') == ['D'] else 'comparison-Anew-Bnew.png')
     if target.exists():
         with Image.open(target) as old:
             old.load()

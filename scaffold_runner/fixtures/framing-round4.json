@@ -1,0 +1,283 @@
+{
+  "schema": "worldexplorer-nonoverlap-round4/v1",
+  "task": "t_4d2e9081",
+  "status": "prepared_not_executed_pending_PM_review",
+  "execution_authorized": false,
+  "execution_gate": "PM same-card review and completion must approve this exact pilot SHA before t_9765d50e runs. User approved D generation; this prepared file is not itself the launch gate.",
+  "selected_source_indices": [
+    3
+  ],
+  "lineage": {
+    "sidecar": "/home/pierce/Documents/research/E3DQA/worldexplorer-results/provenance/inputs/worldexplorer_photorealistic70_four_directions.v1.json",
+    "sidecar_sha256": "9430487a831c93e7ffe14d14175b3c26f6373602ed771017a56897a29e1d6bd6",
+    "metadata": "/home/pierce/Documents/research/E3DQA/fantasyworld-results/deliverables/2026-10-21_0000_experiment-highlight-pack/full-backup/remote-project/curated_set/metadata.json",
+    "metadata_sha256": "9fb991ad7208445d59ceb7e540189345f401a06704737e633727bf1169a410b0",
+    "original_suffix": ", with the horizon line centered, shot from an eye-level, straight-on camera, with no tilt",
+    "seed_derivation_source": "/home/pierce/Documents/research/E3DQA/worldexplorer-results/provenance/code/scaffold_runner/scaffold/core.py",
+    "seed_derivation_source_sha256": "d62e29cb3296534ad3c2dbc069d98795eef2adc35661b60da04503dce333ead1",
+    "seed_formula": "int(sha256(json.dumps([0, source_index, \"four\"], sort_keys=True, separators=(\",\", \":\")).encode()).hexdigest()[:15], 16)",
+    "upstream_commit": "e661fcc71fb6cf087bcd9cc676345e30e11aa6b2",
+    "runtime_code_identity": "e2f4ebf9514a75a878bfe574135c56d408f9ff8d3b0a5e83c92ebe305dd9e7bb"
+  },
+  "fixed": {
+    "model_id": "black-forest-labs/FLUX.1-dev",
+    "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+    "model_file_sha256": {
+      ".gitattributes": "748878225682b19c0d6b285019440f8881aa1bf89d66941660f12d6e938184db",
+      "LICENSE.md": "6f7b3d94ddd94380a4dc2d1211ed57883d320dea96f4393b34d4a454041029e1",
+      "README.md": "b6c31667f921e2c43d7a7c69e9667468aab8c8b2ce54ce25d52605043c7bc7f3",
+      "ae.safetensors": "afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38",
+      "dev_grid.jpg": "37a587d0ff3d9dda0d8ab59d65342c0242ffb909573d8d998d599e3401d3d7e9",
+      "flux1-dev.safetensors": "4610115bb0c89560703c892c59ac2742fa821e60ef5871b33493ba544683abd7",
+      "model_index.json": "24946df21ff25e210486b5f6b14208983a90c9c73f8d48cfa724c0e4e03f7201",
+      "scheduler/scheduler_config.json": "63b6d2fa93579e383a308009bfd5ae12e61f8950017dd749302f8d54bb3520b6",
+      "text_encoder/config.json": "d79d5c8c6ce85112a923d621a5412886ddbbb0636210fc0f72f450582e675542",
+      "text_encoder/model.safetensors": "893d67a23f4693ed42cdab4cbad7fe3e727cf59609c40da28a46b5470f9ed082",
+      "text_encoder_2/config.json": "9001e5a8ae0571a362f806b87b6105dd1a15c33dca237b606d2561164109beeb",
+      "text_encoder_2/model-00001-of-00002.safetensors": "ec87bffd1923e8b2774a6d240c922a41f6143081d52cf83b8fe39e9d838c893e",
+      "text_encoder_2/model-00002-of-00002.safetensors": "a5640855b301fcdbceddfa90ae8066cd9414aff020552a201a255ecf2059da00",
+      "text_encoder_2/model.safetensors.index.json": "3bacec0f0cf392399d4a385908f67dd73df99c9e9cfee669f148858ba9fbdb0a",
+      "tokenizer/merges.txt": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+      "tokenizer/special_tokens_map.json": "2cdb3b8331a60c92fc1e55a13e9fd61fd2293c5a51275fdcccd62b780052530e",
+      "tokenizer/tokenizer_config.json": "6bdcee9ccce2a16ca2b4c0c5ed00b42c50ea225f4472a8c4c1e963a2902c2881",
+      "tokenizer/vocab.json": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349",
+      "tokenizer_2/special_tokens_map.json": "7a1985a994c41886db38c719d2a3d2f40606663cc19d7c5d6a85d349320e06d2",
+      "tokenizer_2/spiece.model": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+      "tokenizer_2/tokenizer.json": "f5dfec163765e18e270537fe896c49f5fad74db1525641d9b255a3008b999596",
+      "tokenizer_2/tokenizer_config.json": "1a3d2db64215ed77854dd4208aac5f8361c1b5471cabd19c0ef1472d1a895eb0",
+      "transformer/config.json": "4f601e115ed85ab891646f03d17dca39d61278eca4b618e8c642cad71495fee8",
+      "transformer/diffusion_pytorch_model-00001-of-00003.safetensors": "d86a3038eacaa720682cb9b1da3c49fecf8a3ded605af4def6061eaa18903eb8",
+      "transformer/diffusion_pytorch_model-00002-of-00003.safetensors": "5e830704a83aa938dfaf23da308100a1c44b83fa084283abf1d163ea727e5f7a",
+      "transformer/diffusion_pytorch_model-00003-of-00003.safetensors": "0d9c7c663217d1c3d44a6deed4e1cf1ac09fbc2c4137c47de1e3d74c959833de",
+      "transformer/diffusion_pytorch_model.safetensors.index.json": "780ee2abafdd8abcb64d97be0154f1481f51e3cce1899fbad98723e4fb6c15e0",
+      "vae/config.json": "ad6f0acb584ceb3d136d1e32b684dec65db24bffe9223df2bac0b45539d4e6b5",
+      "vae/diffusion_pytorch_model.safetensors": "f5b59a26851551b67ae1fe58d32e76486e1e812def4696a4bea97f16604d40a3"
+    },
+    "versions": {
+      "torch": "2.8.0+cu128",
+      "diffusers": "0.35.1",
+      "transformers": "4.56.2",
+      "accelerate": "1.10.1",
+      "numpy": "1.26.4",
+      "open3d": "0.19.0",
+      "pytorch3d": "0.7.8",
+      "opencv-python": "4.11.0.86",
+      "scipy": "1.15.3",
+      "Pillow": "11.3.0",
+      "torchvision": "0.23.0+cu128",
+      "safetensors": "0.6.2",
+      "huggingface-hub": "0.35.3",
+      "plotly": "6.3.0"
+    },
+    "python": "3.10.22 (main, Oct  9 2026, 15:21:30) [Clang 22.1.3 ]",
+    "parameters": {
+      "height": 576,
+      "width": 576,
+      "num_inference_steps": 100,
+      "guidance_scale": 3.5,
+      "max_sequence_length": 512,
+      "num_images_per_prompt": 1
+    },
+    "base_seed": 0,
+    "generator_device": "cpu",
+    "generator_reset": "New CPU Generator.manual_seed(594828327653148549) before EACH of the four D calls.",
+    "dtype": "bfloat16",
+    "cpu_offload": true,
+    "attention_slicing": "max",
+    "negative_prompt": null,
+    "negative_prompt_2": null,
+    "true_cfg_scale": 1.0,
+    "prompt_2": null,
+    "latents": null,
+    "output_type": "pil",
+    "conditioning": "text only; no image, depth or other view conditioning",
+    "vae_tiling": "No call in original backend; observed runtime state not separately logged. Do not silently toggle.",
+    "versions_policy": "Same-machine A/B under the already approved 5090 runtime; record actual versions (historical versions above are reference, not a claim of current installation).",
+    "initial_noise": "Record actual initial packed latent hashes for all four calls; compare with round2 0003 reference 50306197e97afa73bf3cdf1ae957f7445b24c2af566f7f9c7124f6e9bc8a3273. Same seed alone does not establish same noise."
+  },
+  "scope": {
+    "scene_count": 1,
+    "arms": [
+      "D"
+    ],
+    "view_order": [
+      "north",
+      "west",
+      "south",
+      "east"
+    ],
+    "positions": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "new_image_count": 4,
+    "retain": "all four D images, including failures; all historical A/B/C remain unchanged",
+    "reroll": false,
+    "odd": false,
+    "depth": false,
+    "expansion": false,
+    "semantic_expansion": true,
+    "expansion_disambiguation": "semantic text expansion is authorized; the WorldExplorer geometric expansion stage is disabled",
+    "rerun_historical_AB": false,
+    "original_0340_rerun": false,
+    "only_text_conditioning": true,
+    "suffix_policy": "D_effective_prompt is the COMPLETE string passed directly to FLUX. Append nothing; do not use the upstream custom suffix wrapper.",
+    "rerun_historical_C": false
+  },
+  "interpretation_zh_TW": "D 保留 C 語義自由擴寫，只移除跨向邊緣家具銜接句。這是一組文字修改 bundle，不是單詞因果實驗；單一歸屬僅為 prompt 設計，須看生成圖是否遵循。共享材質和光線不構成跨圖幾何一致、convex、可走或 orbit 證據。",
+  "spatial_concept_zh_TW": "沿用 C 的單一約 6×5 公尺、正常層高之樸實小住宅起居餐廚空間構想。中央空地同點只做水平旋轉、不移動；北為窗下橘子檯面，西為兩人餐角，南為沙發起居角，東為低儲物櫃、植物與小陽台玻璃門。四功能區屬同一共享空間，不切成四間封閉房間。NWSE 為相鄰方位而非影像邊界拼接；原生投影視錐不重疊，各向主物件只寫在自己的視圖，不把鄰區家具刻意拉入邊緣。保留 C 的尺度、眼高、牆距、材質與日光文字，不增全屋 convex 約束。",
+  "original_vs_invented": {
+    "original_caption_facts": [
+      "natural light through a window",
+      "countertop with fresh oranges",
+      "rustic decor",
+      "Cozy Kitchen Corner"
+    ],
+    "invented_zh_TW": [
+      "除 original_caption_facts 外，C/D 的所有具體空間／物件設定均為 invented，包括木櫥櫃、陶器、陽台欄杆與室外綠意，不是來源觀察。",
+      "單一約 6×5 公尺居住空間、正常約 2.6 公尺層高及其四向配置；原 caption 未明說封閉房型。",
+      "西側兩人用木餐桌、兩椅、陶製水壺；南側米色雙人沙發、小木茶几、編織地毯。",
+      "東側低木儲物櫃、陶盆植物、玻璃陽台門及小陽台；不是原圖／原文已知內容。",
+      "淺色灰泥牆、自然木與陶器的延伸材質、連續木地板、東側較弱散射日光；rustic decor 本身才是原文。",
+      "北窗、窗下檯面、橘子與陶器的具體擺法也是創作定位；原文僅說窗光照亮有橘子與 rustic decor 的檯面。"
+    ],
+    "superseded_assumptions": "Old sidecar compact enclosed envelope, west countertop return, south interior wall and east short return wall are synthetic, not caption facts. Round2 no-new-objects/no-adjacent-rooms constraints remain superseded for semantic C/D. D supersedes C edge-furniture links, not its shared-space concept.",
+    "source_image_conditioning": false
+  },
+  "runner_contract": {
+    "inspected_source": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/round3/runs/t_c5281d36-5090/framing_four.source.py",
+    "inspected_source_sha256": "291a7d32bd6a77c61bbdfe35b1cd901d8c2f5864540d6870918cee7b8df9f25d",
+    "compatibility": "NOT directly accepted by the round3 runner: read_pilot only admits old exact SHAs and recognizes scope4 only for ROUND3_SHA. Add the PM-approved round4 SHA and validate [3]/D/four calls; plan already reads scope.arms and arm + _effective_prompt; generate already checks 4 * len(arms). Update authorization receipt and verifier C-only/SHA expectations minimally. Preserve model/noise/no-overwrite/admission behavior.",
+    "plan_fields": [
+      "source_index",
+      "arm",
+      "direction",
+      "position",
+      "effective_prompt",
+      "seed",
+      "parameters"
+    ],
+    "read_mapping": "For the sole scenes entry, iterate scenes[0].arms in NWSE order: arm=D; effective_prompt=view.D_effective_prompt; seed=scene.actual_four_seed; expected_rng=scene.historical_generator_state_sha256_before; parameters=fixed.parameters. Reset CPU generator before each call; no suffix, no caption/spatial-concept prefix. Outputs D/photorealistic/index_0003/stage_1_scaffold/four/{000,002,004,006}.png; record all four actual initial-noise hashes and compare the existing reference."
+  },
+  "scenes": [
+    {
+      "source_index": 3,
+      "title": "Cozy Kitchen Corner",
+      "original_caption": "In the Cozy Kitchen Corner, natural light streams through the window, illuminating the countertop adorned with fresh oranges and rustic decor.",
+      "source_caption_key": "samples[index=3].photorealistic.prompt",
+      "original_path": "static/photorealistic/indoor/dining_spaces/003.jpg",
+      "source_manifest": "/home/pierce/Documents/research/E3DQA/worldexplorer-results/WorldExplorer/photorealistic/index_0003/stage_1_scaffold/manifest.json",
+      "source_manifest_sha256": "dfa3a7397b8953bff0c9b64ec18b8e54bbe20ff729d445e7bdf974bc0d9eb5b4",
+      "actual_four_seed": 594828327653148549,
+      "historical_generator_state_sha256_before": "5381d033579cb00052169a47536a1f2cf1c16d40ddbcdda4ac69cd11816fbf46",
+      "round2_initial_noise_sha256": "50306197e97afa73bf3cdf1ae957f7445b24c2af566f7f9c7124f6e9bc8a3273",
+      "arms": [
+        {
+          "direction": "north",
+          "position": 0,
+          "seed": 594828327653148549,
+          "visible_role": "caption kitchen core",
+          "historical_references": {
+            "A": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/round2/runs/t_e4315600-5090/A/photorealistic/index_0003/stage_1_scaffold/four/000.png",
+            "B": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/round2/runs/t_e4315600-5090/B/photorealistic/index_0003/stage_1_scaffold/four/000.png",
+            "C": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/round3/runs/t_c5281d36-5090/C/photorealistic/index_0003/stage_1_scaffold/four/000.png"
+          },
+          "D_effective_prompt": "Photorealistic north-facing view: a window-lit countertop with fresh oranges and rustic decorative objects forms a cozy kitchen corner. Natural light streams through the north window onto the work surface; simple wooden cabinetry and a few earthenware pieces give this small domestic corner a lived-in warmth. Pale plaster walls and a continuous natural wood floor belong to a modest shared living space. The camera stays at the central standing point between the functional areas, about three meters from the north wall, at a horizontal eye level of 1.5 meters, with a centered horizon and no tilt.",
+          "D_prompt_sha256": "6776a3e68d03383a10bfef806b3c8ec860680316b16b14461e7f42414e18cb3e"
+        },
+        {
+          "direction": "west",
+          "position": 2,
+          "seed": 594828327653148549,
+          "visible_role": "dining nook",
+          "historical_references": {
+            "A": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/round2/runs/t_e4315600-5090/A/photorealistic/index_0003/stage_1_scaffold/four/002.png",
+            "B": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/round2/runs/t_e4315600-5090/B/photorealistic/index_0003/stage_1_scaffold/four/002.png",
+            "C": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/round3/runs/t_c5281d36-5090/C/photorealistic/index_0003/stage_1_scaffold/four/002.png"
+          },
+          "D_effective_prompt": "Photorealistic west-facing view: a small wooden dining table for two, two simple chairs and a ceramic water jug form an intimate dining nook against a pale plaster wall. The table occupies the middle distance, with a comfortable strip of wood floor in front. Rustic wood and earthenware feel warm and unpolished. Daylight arrives mainly from the right. The camera remains at the same central standing point, about 2.5 meters from the west wall, at a horizontal eye level of 1.5 meters, with a centered horizon and no tilt.",
+          "D_prompt_sha256": "a8ea7faaead054f8c94c376533b89a2b52de27be2b35dff2c2d3bd3d439c13db"
+        },
+        {
+          "direction": "south",
+          "position": 4,
+          "seed": 594828327653148549,
+          "visible_role": "sitting area",
+          "historical_references": {
+            "A": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/round2/runs/t_e4315600-5090/A/photorealistic/index_0003/stage_1_scaffold/four/004.png",
+            "B": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/round2/runs/t_e4315600-5090/B/photorealistic/index_0003/stage_1_scaffold/four/004.png",
+            "C": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/round3/runs/t_c5281d36-5090/C/photorealistic/index_0003/stage_1_scaffold/four/004.png"
+          },
+          "D_effective_prompt": "Photorealistic south-facing view: a beige two-seat sofa against the pale plaster wall, a small wooden coffee table and a woven rug define a quiet sitting area. The furniture has ordinary apartment proportions, with a short stretch of clear wood floor between the camera and the coffee table. Soft light from the north window behind the viewer reaches the sofa, complemented by weaker diffuse light from the left. The camera remains at the same central standing point, about three meters from the south wall, at a horizontal eye level of 1.5 meters, with a centered horizon and no tilt.",
+          "D_prompt_sha256": "f58e871a919096edd62dbc4aa20bea1ba8fab58cff787152f97238dcad0cfd38"
+        },
+        {
+          "direction": "east",
+          "position": 6,
+          "seed": 594828327653148549,
+          "visible_role": "storage plants and balcony threshold",
+          "historical_references": {
+            "A": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/round2/runs/t_e4315600-5090/A/photorealistic/index_0003/stage_1_scaffold/four/006.png",
+            "B": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/round2/runs/t_e4315600-5090/B/photorealistic/index_0003/stage_1_scaffold/four/006.png",
+            "C": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/round3/runs/t_c5281d36-5090/C/photorealistic/index_0003/stage_1_scaffold/four/006.png"
+          },
+          "D_effective_prompt": "Photorealistic east-facing view: a low wooden storage cabinet and leafy plants in terracotta pots sit beside a glass door opening onto a small balcony. The door is in the left half of the east wall, with the cabinet to its right; only the balcony threshold, a narrow railing and soft outdoor greenery are visible beyond. Pale plaster and continuous wood flooring keep this domestic transition modest in scale. Main daylight enters from the north at the left, with softer light through the glass door. The camera remains at the same central standing point, about 2.5 meters from the east wall, at a horizontal eye level of 1.5 meters, with a centered horizon and no tilt.",
+          "D_prompt_sha256": "d6fa24ccd18613677b9553d2d1ee693da9236569102b58b6c1ed5f168ee4379a"
+        }
+      ]
+    }
+  ],
+  "references": {
+    "round1_pilot": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/pilot.json",
+    "round1_run": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/runs/t_bc3ecc21-5090",
+    "round2_pilot": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/round2/pilot.json",
+    "round2_run": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/round2/runs/t_e4315600-5090",
+    "sealed_A_manifest": "/home/pierce/Documents/research/E3DQA/worldexplorer-results/WorldExplorer/photorealistic/index_0003/stage_1_scaffold/manifest.json",
+    "round3_pilot": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/round3/pilot.json",
+    "round3_pilot_sha256": "7c0edefce4bd0d9a9fab7e398d38996d4f768b3ab60e0747c7e692230f4e4529",
+    "round3_readme": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/round3/README.zh-TW.md",
+    "round3_readme_sha256": "2f1254230b4bc581eb1878e13300e06224c6056345c37f5390b2aa6cbf78b1cf",
+    "round3_run": "/home/pierce/Documents/research/E3DQA/worldexplorer-framing-pilot/round3/runs/t_c5281d36-5090"
+  },
+  "object_ownership": {
+    "north": [
+      "window-lit countertop",
+      "fresh oranges",
+      "wooden cabinetry",
+      "earthenware pieces"
+    ],
+    "west": [
+      "wooden dining table for two",
+      "two simple chairs",
+      "ceramic water jug"
+    ],
+    "south": [
+      "beige two-seat sofa",
+      "wooden coffee table",
+      "woven rug"
+    ],
+    "east": [
+      "low wooden storage cabinet",
+      "leafy plants",
+      "terracotta pots",
+      "glass balcony door",
+      "balcony threshold and railing"
+    ]
+  },
+  "projection_reference": {
+    "source": "/home/pierce/Documents/research/E3DQA/worldexplorer-results/provenance/code/scaffold_runner/vendor/projection.py",
+    "source_sha256": "9d37fe653800336157ebf1eb44a4ed6cac6922469bbe7fe5bb963cb11f993897",
+    "utils_source": "/home/pierce/Documents/research/E3DQA/worldexplorer-results/provenance/code/scaffold_runner/vendor/model/utils.py",
+    "utils_source_sha256": "20216495902e509776f3a407a7f44ad0797addadb811690a1fa1ae9396afc240",
+    "core_source": "/home/pierce/Documents/research/E3DQA/worldexplorer-results/provenance/code/scaffold_runner/scaffold/core.py",
+    "core_source_sha256": "d62e29cb3296534ad3c2dbc069d98795eef2adc35661b60da04503dce333ead1",
+    "dimension": 576,
+    "vertical_fov_degrees": 60,
+    "horizontal_fov_degrees": 60,
+    "native_view_center_spacing_degrees": 90,
+    "adjacent_angular_gap_degrees": 30,
+    "scope": "Existing square-image projection convention only, not new T2I parameters. Four native frusta do not overlap; gaps are not stitched view boundaries. FLUX text-only images are not calibrated cameras; exact realized FOV is unverified. No projection executed or changed."
+  }
+}
